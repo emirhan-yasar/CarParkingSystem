@@ -132,11 +132,11 @@ namespace CarPark_CarMovement.CarControl
             }
             else
             {
-                if (insideCorners > _previousInsideCorners)
-                {
+                //if (insideCorners > _previousInsideCorners)
+                //{
                     AddReward((insideCorners - _previousInsideCorners) * 0.2f);
                     _previousInsideCorners = insideCorners;
-                }
+                //}
             }
             
             if(transform.localPosition.x > 10f || transform.localPosition.x < -10f || 
