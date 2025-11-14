@@ -185,13 +185,13 @@ namespace CarPark_CarMovement.CarControl
             var insideCorners = GetCornersInside();
             if (insideCorners == 8)
             {
-                SetReward(1f);
+                SetReward(2f);
                 EndEpisode();
                 return;
             }
             else
             {
-                AddReward((insideCorners - _previousInsideCorners) * 0.1f);
+                AddReward((insideCorners - _previousInsideCorners) * 0.2f);
             }
             
             if(transform.localPosition.x > 10f || transform.localPosition.x < -10f || 
