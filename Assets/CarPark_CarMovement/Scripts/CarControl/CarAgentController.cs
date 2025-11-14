@@ -74,8 +74,8 @@ namespace CarPark_CarMovement.CarControl
 
         public override void CollectObservations(VectorSensor sensor)
         {
-            var targetPosition = _targetTransform.localPosition;
-            var localTargetPos = transform.InverseTransformPoint(targetPosition);
+            var targetPos = _targetTransform.position;
+            var localTargetPos = transform.InverseTransformPoint(targetPos);
 
             var tx = localTargetPos.x;
             var tz = localTargetPos.z;
@@ -90,7 +90,7 @@ namespace CarPark_CarMovement.CarControl
             sensor.AddObservation(localTargetForward.x);
             sensor.AddObservation(localTargetForward.z);
             
-            var toTarget = (targetPosition - transform.position).normalized;
+            var toTarget = (targetPos - transform.position).normalized;
             var forward = transform.forward;
 
             var headingDot = Vector3.Dot(forward, toTarget);
@@ -113,69 +113,10 @@ namespace CarPark_CarMovement.CarControl
             var insideRatio = insideCorners / 8f;
 
             sensor.AddObservation(insideRatio);
-            
-            
-            // sensor.AddObservation(_targetTransform.localPosition); // 3
-            // sensor.AddObservation(transform.localPosition); // 3
-            // sensor.AddObservation(_targetTransform.forward); // 3
-            // sensor.AddObservation(transform.forward); // 3
-            // sensor.AddObservation(_rigidbody.linearVelocity); // 3
-            // sensor.AddObservation(_rigidbody.angularVelocity); // 3
-            
-            // var position = transform.localPosition;
-            // var targetPosition = _targetTransform.localPosition;
-            //
-            // var localTargetPos = transform.InverseTransformPoint(targetPosition);
-            // sensor.AddObservation(localTargetPos / 10f); // 3
-            //
-            // var forward = transform.forward;
-            // var toTarget = (targetPosition - position).normalized;
-            // var headingDot = Vector3.Dot(forward, toTarget); // -1..1
-            // sensor.AddObservation(headingDot); // 1
-            //
-            // var localVel = transform.InverseTransformDirection(_rigidbody.linearVelocity);
-            // sensor.AddObservation(localVel); // 3
-            //
-            // sensor.AddObservation((position - targetPosition) / 10f); // 3
-            //
-            // // Corners
-            // foreach (var selfCorner in GetWorldCorners(_selfCollider))
-            // {
-            //     sensor.AddObservation(selfCorner / 10f); // 3 * 8 = 24
-            // }
-            //
-            // // Target Corners
-            // foreach (var targetCorner in GetWorldCorners(targetCollider))
-            // {
-            //     sensor.AddObservation(targetCorner / 10f); // 3 * 8 = 24
-            // }
-            //
-            // // Gas, Steer
-            // sensor.AddObservation(_verticalInput); // 1
-            // sensor.AddObservation(_horizontalInput); // 1
-            
-            // 10 + 24 + 24 + 2 = 60
         }
 
         public override void OnActionReceived(ActionBuffers actionBuffers)
         {
-            //var moveAction = actionBuffers.DiscreteActions[0];
-            //var steerAction = actionBuffers.DiscreteActions[1];
-
-            // _verticalInput = moveAction switch
-            // {
-            //     0 => -1f,
-            //     1 => 0f,
-            //     2 => 1f,
-            //     _ => _verticalInput
-            // };
-            // _horizontalInput = steerAction switch
-            // {
-            //     0 => -1f,
-            //     1 => 0f,
-            //     2 => 1f,
-            //     _ => _horizontalInput
-            // };
             var moveAction = actionBuffers.ContinuousActions[0];
             var steerAction = actionBuffers.ContinuousActions[1];
             
@@ -183,15 +124,19 @@ namespace CarPark_CarMovement.CarControl
             _horizontalInput = Mathf.Clamp(steerAction, -1f, 1f);
             
             var insideCorners = GetCornersInside();
-            if (insideCorners == 8)
+            if (IsParked())
             {
-                SetReward(2f);
+                SetReward(4f);
                 EndEpisode();
                 return;
             }
             else
             {
-                AddReward((insideCorners - _previousInsideCorners) * 0.2f);
+                if (insideCorners > _previousInsideCorners)
+                {
+                    AddReward((insideCorners - _previousInsideCorners) * 0.2f);
+                    _previousInsideCorners = insideCorners;
+                }
             }
             
             if(transform.localPosition.x > 10f || transform.localPosition.x < -10f || 
@@ -202,36 +147,66 @@ namespace CarPark_CarMovement.CarControl
                 return;
             }
             
-            var distanceToTarget = Vector3.Distance(transform.localPosition, _targetTransform.localPosition);
             
-            AddReward((_prevDistanceToTarget - distanceToTarget) * 0.05f);
+            var distanceToTarget = Vector3.Distance(transform.position, _targetTransform.position);
+
+            if (_prevDistanceToTarget > distanceToTarget)
+            {
+                AddReward((_prevDistanceToTarget - distanceToTarget) * 0.05f);
+                _prevDistanceToTarget = distanceToTarget;
+            }
             
-            AddReward(-0.2f/MaxStep);
             
-            _previousInsideCorners = insideCorners;
-            _prevDistanceToTarget = distanceToTarget;
+            var headingDot = Vector3.Dot(transform.forward, (_targetTransform.position - transform.position).normalized);
+            var localVel = transform.InverseTransformDirection(_rigidbody.linearVelocity);
+            
+            if (distanceToTarget < 2f)
+            {
+                // Yön hizalığına göre bonus
+                float alignBonus = Mathf.Max(0f, headingDot); // -1..1 -> 0..1
+                AddReward(alignBonus * 0.01f);
+
+                // Yavaşlamak için
+                float speed = new Vector2(localVel.x, localVel.z).magnitude;
+                AddReward((0.5f - Mathf.Min(speed, 0.5f)) * 0.01f);
+            }
+            
+            AddReward(-0.1f/MaxStep);
+            
+            
         }
 
         public override void Heuristic(in ActionBuffers actionsOut)
         {
-            // var discreteActionsOut = actionsOut.DiscreteActions;
-            // discreteActionsOut[0] = _moveInput.y switch
-            // {
-            //     < -0.1f => 0,
-            //     > 0.1f => 2,
-            //     _ => 1
-            // };
-            // discreteActionsOut[1] = _moveInput.x switch
-            // {
-            //     < -0.1f => 0,
-            //     > 0.1f => 2,
-            //     _ => 1
-            // };
             var continuousActionsOut = actionsOut.ContinuousActions;
             continuousActionsOut[0] = _moveInput.y;
             continuousActionsOut[1] = _moveInput.x;
         }
 
+        private bool IsParked()
+        {
+            var insideCorners = GetCornersInside();
+            var insideRatio = insideCorners / 8f;
+            
+            var localVel = transform.InverseTransformDirection(_rigidbody.linearVelocity);
+            var speed = new Vector2(localVel.x, localVel.z).magnitude;
+            
+            var forward = transform.forward;
+            var targetForward = _targetTransform.forward;
+            var align = Vector3.Dot(forward, targetForward); 
+
+            var distanceToTargetCenter = Vector3.Distance(
+                _selfCollider.bounds.center,
+                targetCollider.bounds.center
+            );
+
+            return insideRatio >= 0.9f        
+                   && speed < 0.5f            
+                   && align > 0.95f           
+                   && distanceToTargetCenter < 1.0f;
+        }
+
+        
         private void Start()
         {
             var centerOfMass = _rigidbody.centerOfMass;
