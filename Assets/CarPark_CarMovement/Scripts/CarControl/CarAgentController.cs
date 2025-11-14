@@ -156,19 +156,21 @@ namespace CarPark_CarMovement.CarControl
                 _prevDistanceToTarget = distanceToTarget;
             }
             
-            
-            var headingDot = Vector3.Dot(transform.forward, (_targetTransform.position - transform.position).normalized);
+            var headingDot = Vector3.Dot(transform.forward, _targetTransform.forward);
             var localVel = transform.InverseTransformDirection(_rigidbody.linearVelocity);
             
             if (distanceToTarget < 2f)
             {
                 // Yön hizalığına göre bonus
-                float alignBonus = Mathf.Max(0f, headingDot); // -1..1 -> 0..1
-                AddReward(alignBonus * 0.01f);
+                var alignBonus = Mathf.Abs(headingDot); // -1..1 -> 0..1
+                var alignReward = alignBonus * (1f / MaxStep) * 0.2f;
+                AddReward(alignReward);
 
                 // Yavaşlamak için
-                float speed = new Vector2(localVel.x, localVel.z).magnitude;
-                AddReward((0.5f - Mathf.Min(speed, 0.5f)) * 0.01f);
+                var speed = new Vector2(localVel.x, localVel.z).magnitude;
+                var speedRewardRaw = (0.5f - Mathf.Min(speed, 0.5f));
+                var speedReward = speedRewardRaw * (1f / MaxStep) * 0.2f;
+                AddReward(speedReward);
             }
             
             AddReward(-0.1f/MaxStep);
