@@ -63,11 +63,11 @@ namespace CarPark_CarMovement.CarControl
         {
             _rigidbody.angularVelocity = Vector3.zero;
             _rigidbody.linearVelocity = Vector3.zero;
-            transform.localPosition = new Vector3(Random.Range(-6f,-1f), 0f, Random.Range(-6f,6f));
-            transform.localRotation = Quaternion.Euler(0f, Random.Range(0f,90f), 0f);
+            transform.localPosition = new Vector3(Random.Range(-7f,-7f), 0f, Random.Range(-7f,7f));
+            transform.localRotation = Quaternion.Euler(0f, Random.Range(0f,360f), 0f);
             
-            _targetTransform.localPosition = new Vector3(Random.Range(1f, 6f), 0.8728f, Random.Range(-6f, 6f));
-            _targetTransform.localRotation = Quaternion.Euler(0f, Random.Range(0f,90f), 0f);
+            _targetTransform.localPosition = new Vector3(Random.Range(-7f, 7f), 0.8728f, Random.Range(-7f, 7f));
+            _targetTransform.localRotation = Quaternion.Euler(0f, Random.Range(0f,360f), 0f);
             _previousInsideCorners = GetCornersInside();
             _prevDistanceToTarget = Vector3.Distance(transform.localPosition, _targetTransform.localPosition);
         }
