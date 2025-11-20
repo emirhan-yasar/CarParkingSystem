@@ -1917,7 +1917,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &127178572
 Transform:
   m_ObjectHideFlags: 0
@@ -2593,7 +2593,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &165342493
 Transform:
   m_ObjectHideFlags: 0
@@ -7057,7 +7057,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &527003937
 Transform:
   m_ObjectHideFlags: 0
@@ -11500,7 +11500,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &849966084
 Transform:
   m_ObjectHideFlags: 0
@@ -15220,7 +15220,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1163492887
 Transform:
   m_ObjectHideFlags: 0
@@ -17287,7 +17287,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1330316827
 Transform:
   m_ObjectHideFlags: 0
@@ -19555,7 +19555,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1464139314
 Transform:
   m_ObjectHideFlags: 0
@@ -25532,7 +25532,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1918599100
 Transform:
   m_ObjectHideFlags: 0
@@ -27511,6 +27511,7 @@ GameObject:
   - component: {fileID: 2029558419}
   - component: {fileID: 2029558421}
   - component: {fileID: 2029558420}
+  - component: {fileID: 2029558422}
   m_Layer: 0
   m_Name: CarTopCamera
   m_TagString: MainCamera
@@ -27526,12 +27527,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2029558418}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.23259674, y: 0, z: 0, w: 0.97257334}
+  m_LocalRotation: {x: 0.23259674, y: -0, z: -0, w: 0.97257334}
   m_LocalPosition: {x: 0, y: 3.84, z: -4.588}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 6611010224643456601}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 26.9, y: 0, z: 0}
 --- !u!81 &2029558420
 AudioListener:
@@ -27592,6 +27593,22 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &2029558422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029558418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f137f1bd8ee4fc19495d5187783aab9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: toon-car-pack::ToonCarPack.CameraControl.CarFollower
+  carTransform: {fileID: 6611010224643456601}
+  followDamp: 50
+  lookAtDamp: 50
+  lookAtOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &2031361666
 GameObject:
   m_ObjectHideFlags: 0
@@ -31656,7 +31673,6 @@ Transform:
   - {fileID: 5816977378042121489}
   - {fileID: 5816977378962295251}
   - {fileID: 5816977379668472148}
-  - {fileID: 2029558419}
   m_Father: {fileID: 866310707}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6611010224643456602
@@ -31705,7 +31721,7 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 5022602860645237092, guid: 5632a667be3dbda45a7c0e4217b1c42d, type: 3}
+  m_Model: {fileID: 0}
   m_InferenceDevice: 0
   m_BehaviorType: 0
   m_BehaviorName: CarAgent_V02
@@ -32303,6 +32319,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 1733512159}
   - {fileID: 92609564}
+  - {fileID: 2029558419}
   - {fileID: 866310707}
   - {fileID: 527003937}
   - {fileID: 1464139314}

@@ -17,6 +17,7 @@ namespace CameraLearning_TEST.Scripts.CameraLearning
         public TrainingArea area;
         public Transform targetTransform;
         public Transform headTransform;
+        public LayerMask targetLayerMask;
 
         private Rigidbody _rb;
         private float _previousDistanceToTarget;
@@ -49,10 +50,8 @@ namespace CameraLearning_TEST.Scripts.CameraLearning
             _previousDistanceToTarget = Vector3.Distance(transform.localPosition, targetTransform.localPosition);
         }
 
-        // Sadece görsel observation kullanıyoruz, o yüzden buraya vector eklemiyoruz
         public override void CollectObservations(VectorSensor sensor)
         {
-            // Boş bırak – tüm gözlem CameraSensorComponent üzerinden geliyor
         }
 
         public override void OnActionReceived(ActionBuffers actions)
@@ -60,35 +59,27 @@ namespace CameraLearning_TEST.Scripts.CameraLearning
             var moveInput = Mathf.Clamp(actions.ContinuousActions[0], -1f, 1f);
             var turnInput = Mathf.Clamp(actions.ContinuousActions[1], -1f, 1f);
 
-            // Hareket (Rigidbody üzerinde)
             var move = transform.forward * moveInput * moveSpeed;
             _rb.AddForce(move, ForceMode.VelocityChange);
 
-            // Dönme
             var turn = turnInput * turnSpeed * Time.fixedDeltaTime;
             var turnRotation = Quaternion.Euler(0f, turn, 0f);
             _rb.MoveRotation(_rb.rotation * turnRotation);
 
-            // --- REWARD SİSTEMİ ---
 
-            // 1) Küreye yaklaşmak
             var distanceToTarget = Vector3.Distance(transform.localPosition, targetTransform.localPosition);
             var distanceDiff = _previousDistanceToTarget - distanceToTarget;
             _previousDistanceToTarget = distanceToTarget;
 
-            // Yaklaştıysa küçük pozitif, uzaklaştıysa küçük negatif
             AddReward(distanceDiff * 0.1f);
 
-            // 2) Küreyi "görmek" (FOV içinde + LOS)
             if (IsTargetVisible())
             {
-                AddReward(0.01f);
+                AddReward(1.2f / MaxStep);
             }
 
-            // 3) Time penalty (çok küçük ama var)
-            AddReward(-0.001f);
+            AddReward(-1f / MaxStep);
 
-            // 4) Alan dışına çıktı mı?
             if (area != null && area.IsOutsideArea(transform.localPosition))
             {
                 AddReward(-1.0f);
@@ -108,7 +99,7 @@ namespace CameraLearning_TEST.Scripts.CameraLearning
                 return false;
 
             var distance = Vector3.Distance(headPos, targetPos);
-            if (Physics.Raycast(headPos, toTarget, out RaycastHit hit, distance + 0.5f))
+            if (Physics.Raycast(headPos, toTarget, out RaycastHit hit, distance + 0.5f, targetLayerMask))
             {
                 if (hit.transform == targetTransform)
                 {
@@ -119,7 +110,6 @@ namespace CameraLearning_TEST.Scripts.CameraLearning
             return false;
         }
 
-        // Manuel kontrol için
         public override void Heuristic(in ActionBuffers actionsOut)
         {
             var continuous = actionsOut.ContinuousActions;
@@ -131,7 +121,6 @@ namespace CameraLearning_TEST.Scripts.CameraLearning
         {
             if (other.transform == targetTransform)
             {
-                // Küreye dokundu
                 AddReward(+2.0f);
                 EndEpisode();
             }

@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 5581855639550693532}
   - component: {fileID: 4080886966758119703}
   - component: {fileID: 6795015149812989923}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Target
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -629,6 +629,9 @@ MonoBehaviour:
   area: {fileID: 4412625549446367656}
   targetTransform: {fileID: 1039234009342306488}
   headTransform: {fileID: 5755427329050662263}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &295965784225115070
 MonoBehaviour:
   m_ObjectHideFlags: 0

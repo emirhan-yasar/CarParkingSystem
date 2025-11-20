@@ -195,7 +195,7 @@ namespace CarPark_CarMovement.CarControl
             
             var forward = transform.forward;
             var targetForward = _targetTransform.forward;
-            var align = Vector3.Dot(forward, targetForward); 
+            var align = Mathf.Abs(Vector3.Dot(forward, targetForward)); 
 
             var distanceToTargetCenter = Vector3.Distance(
                 _selfCollider.bounds.center,
