@@ -63,11 +63,19 @@ namespace CarPark_CarMovement.CarControl
         {
             _rigidbody.angularVelocity = Vector3.zero;
             _rigidbody.linearVelocity = Vector3.zero;
-            transform.localPosition = new Vector3(Random.Range(-7f,-7f), 0f, Random.Range(-7f,7f));
-            transform.localRotation = Quaternion.Euler(0f, Random.Range(0f,360f), 0f);
-            
-            _targetTransform.localPosition = new Vector3(Random.Range(-7f, 7f), 0.8728f, Random.Range(-7f, 7f));
-            _targetTransform.localRotation = Quaternion.Euler(0f, Random.Range(0f,360f), 0f);
+
+            // Connect to EnvironmentController to get the correct test position
+            if (EnvironmentController.Instance != null)
+            {
+                EnvironmentController.Instance.ResetEnvironmentForEpisode(this.transform);
+            }
+            else
+            {
+                // Fallback position if controller is missing
+                transform.localPosition = Vector3.zero;
+            }
+
+            // Keep existing logic below...
             _previousInsideCorners = GetCornersInside();
             _prevDistanceToTarget = Vector3.Distance(transform.localPosition, _targetTransform.localPosition);
         }
