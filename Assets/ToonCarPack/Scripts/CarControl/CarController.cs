@@ -15,6 +15,8 @@ namespace ToonCarPack.CarControl
         [SerializeField] private float steerAngleAtMaxSpeed = 10f;
         [SerializeField] private float centerOfMassOffset = -1f;
 
+        [SerializeField] private float speed;
+
         [Header("Visuals")]
         [SerializeField] private CarLightController[] frontLights;
         [SerializeField] private CarLightController[] rearLights;
@@ -27,6 +29,8 @@ namespace ToonCarPack.CarControl
         private float _horizontalInput;
         private bool _handbrakeInput;
         private bool _lightInput;
+        
+        private Vector3 _prevPosition;
         
         private void Awake()
         {
@@ -42,12 +46,15 @@ namespace ToonCarPack.CarControl
             _wheels = GetComponentsInChildren<WheelController>();
             frontLights[0].TurnOff();
             frontLights[1].TurnOff();
+            _prevPosition = transform.position;
         }
 
         private void Update()
         {
             GetInputs();
             ControlLights();
+            speed = Vector3.Distance(transform.position, _prevPosition) / Time.deltaTime;
+            _prevPosition = transform.position;
         }
 
         private void GetInputs()

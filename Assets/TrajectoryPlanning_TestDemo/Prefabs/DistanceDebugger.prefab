@@ -79,8 +79,8 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1252250044008343513}
-  m_LocalRotation: {x: 0.7017482, y: -0.08688764, z: 0.08688764, w: 0.7017482}
-  m_LocalPosition: {x: 0, y: 0, z: 0.07251979}
+  m_LocalRotation: {x: 0.7017482, y: -0.08688762, z: 0.08688762, w: 0.7017482}
+  m_LocalPosition: {x: 0, y: 0, z: 0.072519794}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -88,7 +88,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.17111072, y: 0}
+  m_AnchoredPosition: {x: -0.17111072, y: -9.313226e-10}
   m_SizeDelta: {x: 0.5, y: 0.25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &2464018751120777999
@@ -314,8 +314,8 @@ LineRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Positions:
-  - {x: -1.12, y: 0.01, z: 1.0149999}
-  - {x: 0.729, y: 0.01, z: 1.48}
+  - {x: -1.12, y: 0.01, z: -0.27440003}
+  - {x: 0.729, y: 0.01, z: 0.19059998}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.03
@@ -418,7 +418,6 @@ GameObject:
   - component: {fileID: 3598875737910130177}
   - component: {fileID: 7559175812568850383}
   - component: {fileID: 5879826373283919203}
-  - component: {fileID: 4940093054290413900}
   m_Layer: 0
   m_Name: Quad
   m_TagString: Untagged
@@ -497,28 +496,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &4940093054290413900
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5335573686961920395}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &6080978316776148107
 GameObject:
   m_ObjectHideFlags: 0
@@ -530,7 +507,6 @@ GameObject:
   - component: {fileID: 5841355922443452904}
   - component: {fileID: 8122779164588641749}
   - component: {fileID: 8275076158015517919}
-  - component: {fileID: 1734815735179101642}
   m_Layer: 0
   m_Name: Quad
   m_TagString: Untagged
@@ -609,28 +585,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1734815735179101642
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6080978316776148107}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &6537609566370597800
 GameObject:
   m_ObjectHideFlags: 0
