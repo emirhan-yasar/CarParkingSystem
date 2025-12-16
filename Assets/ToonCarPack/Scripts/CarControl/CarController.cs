@@ -138,7 +138,7 @@ namespace ToonCarPack.CarControl
         {
             if(!_rigidbody) return;
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(_rigidbody.position + _rigidbody.centerOfMass, 0.1f);
+            Gizmos.DrawWireSphere(_rigidbody.position + _rigidbody.centerOfMass, 0.01f);
         }
     }
 }
