@@ -900,6 +900,7 @@ GameObject:
   - component: {fileID: 8442774252290769624}
   - component: {fileID: 7525479268496950580}
   - component: {fileID: 4632438714046279012}
+  - component: {fileID: 2007782295604140484}
   m_Layer: 0
   m_Name: Beetle
   m_TagString: Untagged
@@ -1062,6 +1063,22 @@ MonoBehaviour:
   DecisionPeriod: 5
   DecisionStep: 0
   TakeActionsBetweenDecisions: 1
+--- !u!114 &2007782295604140484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2271840941447952022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2902496c0120472b90269f94a0aec7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Demonstrations.DemonstrationRecorder
+  Record: 0
+  NumStepsToRecord: 0
+  DemonstrationName: AutonomousCar
+  DemonstrationDirectory: D:\METU\2025-2026\Fall\EE493\ProjectFiles\AITrain\CarParkingSystem\Assets\TrajectoryPlanning_TestDemo\Demonstrations
 --- !u!1 &2643292697457954621
 GameObject:
   m_ObjectHideFlags: 0

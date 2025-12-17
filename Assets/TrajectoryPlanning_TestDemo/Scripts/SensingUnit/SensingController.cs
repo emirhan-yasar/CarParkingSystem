@@ -63,28 +63,54 @@ namespace TrajectoryPlanning_TestDemo.SensingUnit
             angle = Angle;
             relativeTargetPosition = RelativeTargetPosition;
         }
+        
         private float GetDistanceSensorReading(float centerAngle)
         {
             float halfFov = sensorAngle * 0.5f;
-
-            // Center direction is rotated by centerAngle first
             Vector3 centerDir = Quaternion.AngleAxis(centerAngle, transform.up) * transform.forward;
+
+            float minDist = 1f;
+            bool hitAny = false;
 
             for (float offset = -halfFov; offset <= halfFov; offset += sensorResolution)
             {
-                // Sweep around the center direction
                 Vector3 dir = Quaternion.AngleAxis(offset, transform.up) * centerDir;
 
-                if (Physics.Raycast(transform.position, dir, out RaycastHit hitInfo, 1, obstacleLayerMask))
+                if (Physics.Raycast(transform.position, dir, out RaycastHit hitInfo, 1f, obstacleLayerMask))
                 {
+                    hitAny = true;
                     Debug.DrawRay(transform.position, dir * hitInfo.distance, Color.red);
-                    return hitInfo.distance; // first hit
+                    if (hitInfo.distance < minDist) minDist = hitInfo.distance;
                 }
-
-                Debug.DrawRay(transform.position, dir * 1, Color.green);
+                else
+                    Debug.DrawRay(transform.position, dir * 1, Color.green);
             }
 
-            return 1f;
+            return hitAny ? minDist : 1f;
         }
+
+        // private float GetDistanceSensorReading(float centerAngle)
+        // {
+        //     float halfFov = sensorAngle * 0.5f;
+        //
+        //     // Center direction is rotated by centerAngle first
+        //     Vector3 centerDir = Quaternion.AngleAxis(centerAngle, transform.up) * transform.forward;
+        //
+        //     for (float offset = -halfFov; offset <= halfFov; offset += sensorResolution)
+        //     {
+        //         // Sweep around the center direction
+        //         Vector3 dir = Quaternion.AngleAxis(offset, transform.up) * centerDir;
+        //
+        //         if (Physics.Raycast(transform.position, dir, out RaycastHit hitInfo, 1, obstacleLayerMask))
+        //         {
+        //             Debug.DrawRay(transform.position, dir * hitInfo.distance, Color.red);
+        //             return hitInfo.distance; // first hit
+        //         }
+        //
+        //         Debug.DrawRay(transform.position, dir * 1, Color.green);
+        //     }
+        //
+        //     return 1f;
+        // }
     }
 }

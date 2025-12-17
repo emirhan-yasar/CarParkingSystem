@@ -196,9 +196,9 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             l.y = 0;
             var distanceToTargetCenter = l.magnitude;
             
-            Debug.Log($"InsideRatio: {insideRatio}, Speed: {speed}, Align: {align}, DistanceToTargetCenter: {distanceToTargetCenter}");
+            //Debug.Log($"InsideRatio: {insideRatio}, Speed: {speed}, Align: {align}, DistanceToTargetCenter: {distanceToTargetCenter}");
             
-            return insideRatio >= 0.9f        
+            return insideRatio >= 0.75f        
                    && speed < 0.05f            
                    && align > 0.95f           
                    && distanceToTargetCenter < 0.1f;
@@ -210,7 +210,7 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             foreach (var corner in GetWorldCorners(_selfCollider))
             {
                 var closest = targetCollider.ClosestPoint(corner);
-                if ((closest - corner).sqrMagnitude < 1e-8f)
+                if ((closest - corner).sqrMagnitude < 1e-4f)
                     cornersInside++;
             }
 
