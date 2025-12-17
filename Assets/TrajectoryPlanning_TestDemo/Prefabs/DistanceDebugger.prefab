@@ -53,7 +53,7 @@ MonoBehaviour:
   pointB: {fileID: 6808749248425165431}
   distanceText: {fileID: 4205860500790719485}
   lineRenderer: {fileID: 4273665953024284866}
-  textDistance: 0.1
+  textDistance: 0.19
 --- !u!1 &1252250044008343513
 GameObject:
   m_ObjectHideFlags: 0
@@ -79,17 +79,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1252250044008343513}
-  m_LocalRotation: {x: 0.7017482, y: -0.08688762, z: 0.08688762, w: 0.7017482}
-  m_LocalPosition: {x: 0, y: 0, z: 0.072519794}
+  m_LocalRotation: {x: 0.7071068, y: 0.000000029802322, z: -0.000000029802322, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: -0.19000012}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3161675944447919473}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.17111072, y: -9.313226e-10}
-  m_SizeDelta: {x: 0.5, y: 0.25}
+  m_AnchoredPosition: {x: 0.021500036, y: 0.000000045634806}
+  m_SizeDelta: {x: 1.298, y: 0.25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &2464018751120777999
 MeshRenderer:
@@ -186,7 +186,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 1
+  m_fontSize: 2.69
   m_fontSizeBase: 1
   m_fontWeight: 400
   m_enableAutoSizing: 0

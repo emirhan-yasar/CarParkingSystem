@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using ToonCarPack.CarControl;
+using TrajectoryPlanning_TestDemo.CarControl;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Sensors;
@@ -22,6 +23,8 @@ namespace CarPark_CarMovement.CarControl
         [SerializeField] private float steerAngleAtMaxSpeed = 10f;
         [SerializeField] private float centerOfMassOffset = -1f;
         [SerializeField] private float speed;
+        
+        [SerializeField] private TrialController trialController;
 
         private WheelController[] _wheels;
         private Rigidbody _rigidbody;
@@ -67,16 +70,16 @@ namespace CarPark_CarMovement.CarControl
             _rigidbody.angularVelocity = Vector3.zero;
             _rigidbody.linearVelocity = Vector3.zero;
 
-            // Connect to EnvironmentController to get the correct test position
-            if (EnvironmentController.Instance != null)
-            {
-                EnvironmentController.Instance.ResetEnvironmentForEpisode(this.transform);
-            }
-            else
-            {
-                // Fallback position if controller is missing
-                transform.localPosition = Vector3.zero;
-            }
+            // // Connect to EnvironmentController to get the correct test position
+            // if (EnvironmentController.Instance != null)
+            // {
+            //     EnvironmentController.Instance.ResetEnvironmentForEpisode(this.transform);
+            // }
+            // else
+            // {
+            //     // Fallback position if controller is missing
+            //     transform.localPosition = Vector3.zero;
+            // }
 
             // Keep existing logic below...
             _previousInsideCorners = GetCornersInside();
@@ -138,7 +141,8 @@ namespace CarPark_CarMovement.CarControl
             if (IsParked())
             {
                 SetReward(4f);
-                EndEpisode();
+                trialController.EndEpisode(EndEpisodeState.Parked);
+                //EndEpisode();
                 return;
             }
             else
@@ -150,15 +154,16 @@ namespace CarPark_CarMovement.CarControl
                 //}
             }
             
-            if(transform.localPosition.x > 10f || transform.localPosition.x < -10f || 
-               transform.localPosition.z > 10f || transform.localPosition.z < -10f)
+            if(transform.localPosition.x > 22f || transform.localPosition.x < -4f || 
+               transform.localPosition.z > 14f || transform.localPosition.z < -14f)
             {
                 SetReward(-1f);
-                EndEpisode();
+                trialController.EndEpisode(EndEpisodeState.HitObstacle);
+                //EndEpisode();
                 return;
             }
             
-            
+            /*
             var distanceToTarget = Vector3.Distance(transform.position, _targetTransform.position);
 
             if (_prevDistanceToTarget > distanceToTarget)
@@ -184,9 +189,7 @@ namespace CarPark_CarMovement.CarControl
                 AddReward(speedReward);
             }
             
-            AddReward(-0.1f/MaxStep);
-            
-            
+            AddReward(-0.1f/MaxStep);*/
         }
 
         public override void Heuristic(in ActionBuffers actionsOut)

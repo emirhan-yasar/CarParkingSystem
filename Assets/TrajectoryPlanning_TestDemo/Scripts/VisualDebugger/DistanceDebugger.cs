@@ -33,7 +33,7 @@ namespace TrajectoryPlanning_TestDemo.VisualDebugger
             lineRenderer.SetPosition(0, pointAposition);
             lineRenderer.SetPosition(1, pointBposition);
             
-            var distance = Vector3.Distance(pointAposition, pointBposition);
+            var distance = Vector3.Distance(pointAposition, pointBposition) / 10f;
             distanceText.text = $"{distance:F3} m";
             // Align rotation to face normal direction
             var vectorAB = (pointBposition - pointAposition).normalized;
