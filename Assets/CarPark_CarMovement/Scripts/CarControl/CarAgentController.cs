@@ -21,7 +21,8 @@ namespace CarPark_CarMovement.CarControl
         [SerializeField] private float steerAngle = 30f;
         [SerializeField] private float steerAngleAtMaxSpeed = 10f;
         [SerializeField] private float centerOfMassOffset = -1f;
-        
+        [SerializeField] private float speed;
+
         private WheelController[] _wheels;
         private Rigidbody _rigidbody;
         private bool _isLight;
@@ -37,7 +38,8 @@ namespace CarPark_CarMovement.CarControl
         private BoxCollider _selfCollider;
         private int _previousInsideCorners;
         private float _prevDistanceToTarget;
-        
+        private Vector3 _prevPosition;
+
         protected override void Awake()
         {
             base.Awake();
@@ -45,6 +47,7 @@ namespace CarPark_CarMovement.CarControl
             _playerControls = new PlayerControls();
             _selfCollider = GetComponent<BoxCollider>();
             _targetTransform = targetCollider.transform;
+            _prevPosition = transform.position;
         }
         protected override void OnEnable()
         {
@@ -222,6 +225,11 @@ namespace CarPark_CarMovement.CarControl
         private void FixedUpdate()
         {
             ControlCar();
+        }
+        private void Update()
+        {
+            speed = Vector3.Distance(transform.position, _prevPosition) / Time.deltaTime;
+            _prevPosition = transform.position;
         }
 
         private void ControlCar()
