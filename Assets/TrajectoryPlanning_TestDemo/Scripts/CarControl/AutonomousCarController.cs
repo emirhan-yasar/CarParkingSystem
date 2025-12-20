@@ -68,30 +68,62 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             _rigidbody.linearVelocity = Vector3.zero;
             
             _lessonIndex = Academy.Instance.EnvironmentParameters.GetWithDefault("parking_lesson", defaultParkingLesson);
+            var lessonIndex = (int)_lessonIndex;
 
             foreach (var obstacle in obstacles)
             {
                 obstacle.SetActive(false);
             }
-            switch (_lessonIndex)
+
+            switch (lessonIndex)
             {
-                case <0.5f:
-                    Begin0();
-                    break;
-                case <1.5f:
-                    Begin1();
-                    break;
-                case <2.5f:
-                    Begin2();
-                    break;
-                case <3.5f:
-                    Begin3();
-                    break;
+                case 0:
+                    Begin(0,0,-0.4f,0.4f,0,0); break;
+                case 1:
+                    Begin(0,0,-0.4f,0.4f,180,180); break;
+                case 2:
+                    Begin(0,0,-0.5f,0.4f,-30,30); break;
+                case 3:
+                    Begin(0,0,-0.5f,0.4f,150,210); break;
+                case 4:
+                    Begin(0,0,-0.6f,0.4f,-60,60); break;
+                case 5:
+                    Begin(0,0,-0.6f,0.4f,120,240); break;
+                case 6:
+                    Begin(-0.2f,0.2f,-0.6f,0.4f,0,0); break;
+                case 7:
+                    Begin(-0.2f,0.2f,-0.6f,0.4f,180,180); break;
+                case 8:
+                    Begin(-0.2f,0.2f,-0.6f,0.4f,-30,30); break;
+                case 9:
+                    Begin(-0.2f,0.2f,-0.6f,0.4f,150,210); break;
+                case 10:
+                    Begin(-0.2f,0.2f,-0.6f,0.4f,-60,60); break;
+                case 11:
+                    Begin(-0.2f,0.2f,-0.6f,0.4f,120,240); break;
+                case 12:
+                    Begin(-0.4f,0.4f,-0.6f,0.4f,0,0); break;
+                case 13:
+                    Begin(-0.4f,0.4f,-0.6f,0.4f,180,180); break;
+                case 14:
+                    Begin(-0.4f,0.4f,-0.6f,0.4f,-30,30); break;
+                case 15:
+                    Begin(-0.4f,0.4f,-0.6f,0.4f,150,210); break;
+                case 16:
+                    Begin(-0.4f,0.4f,-0.6f,0.4f,-60,60); break;
+                case 17:
+                    Begin(-0.4f,0.4f,-0.6f,0.4f,120,240); break;
+                case 18:
+                    Begin(-0.7f,0.7f,-0.5f,0.4f,0,360); break;
                 default:
-                    Begin4();
+                    Begin(-0.7f,0.7f,-0.5f,0.4f,0,360); 
+                    foreach (var obstacle in obstacles)
+                    {
+                        obstacle.SetActive(true);
+                    }
                     break;
             }
-            
+
             // Değişkenleri sıfırla
             _prevAlignment = Mathf.Abs(Vector3.Dot(transform.forward, _targetTransform.forward));
             _previousInsideCorners = GetCornersInside();
@@ -102,46 +134,56 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             reward = 0f;
         }
 
-        private void Begin0()
+        private void Begin(float minX, float maxX, float minY, float maxY, float minRot, float maxRot)
         {
-            var spawnPos = _targetTransform.position - _targetTransform.forward * Random.Range(0.2f, 0.7f); 
-            spawnPos.y = 0.01f;
-            transform.position = spawnPos;
+            var spawnPosX = Random.Range(minX, maxX);
+            var spawnPosZ = Random.Range(minY, maxY);
+            transform.localPosition = new Vector3(spawnPosX, 0.01f, spawnPosZ);
             
-            transform.rotation = _targetTransform.rotation;
+            var randomYAngle = Random.Range(minRot, maxRot);
+            transform.localRotation = Quaternion.Euler(0f, randomYAngle, 0f);
         }
-        private void Begin1()
-        {
-            var spawnPos = _targetTransform.position - _targetTransform.forward * Random.Range(0.2f, 0.7f); 
-            spawnPos.y = 0.01f;
-            transform.position = spawnPos;
-            
-            transform.rotation = _targetTransform.rotation * Quaternion.Euler(0, 180f, 0);
-        }
-        private void Begin2()
-        {
-            var spawnPos = _targetTransform.position - _targetTransform.forward * Random.Range(0.4f, 0.7f); 
-            spawnPos.y = 0.01f;
-            transform.position = spawnPos;
-            
-            var randomAngle = Random.Range(0, 360);
-            transform.rotation = _targetTransform.rotation * Quaternion.Euler(0, randomAngle, 0);
-        }
-        private void Begin3()
-        {
-            transform.localPosition = new Vector3(Random.Range(-0.7f, 0.7f), 0.01f, Random.Range(-0.5f, 0.4f));
-            transform.localRotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
-        }
-        private void Begin4()
-        {
-            transform.localPosition = new Vector3(Random.Range(-0.7f, 0.7f), 0.01f, Random.Range(-0.5f, 0.4f));
-            transform.localRotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
-            
-            foreach (var obstacle in obstacles)
-            {
-                obstacle.SetActive(true);
-            }
-        }
+
+        // private void Begin0()
+        // {
+        //     var spawnPos = _targetTransform.position - _targetTransform.forward * Random.Range(0.2f, 0.7f); 
+        //     spawnPos.y = 0.01f;
+        //     transform.position = spawnPos;
+        //     
+        //     transform.rotation = _targetTransform.rotation;
+        // }
+        // private void Begin1()
+        // {
+        //     var spawnPos = _targetTransform.position - _targetTransform.forward * Random.Range(0.2f, 0.7f); 
+        //     spawnPos.y = 0.01f;
+        //     transform.position = spawnPos;
+        //     
+        //     transform.rotation = _targetTransform.rotation * Quaternion.Euler(0, 180f, 0);
+        // }
+        // private void Begin2()
+        // {
+        //     var spawnPos = _targetTransform.position - _targetTransform.forward * Random.Range(0.4f, 0.7f); 
+        //     spawnPos.y = 0.01f;
+        //     transform.position = spawnPos;
+        //     
+        //     var randomAngle = Random.Range(0, 360);
+        //     transform.rotation = _targetTransform.rotation * Quaternion.Euler(0, randomAngle, 0);
+        // }
+        // private void Begin3()
+        // {
+        //     transform.localPosition = new Vector3(Random.Range(-0.7f, 0.7f), 0.01f, Random.Range(-0.5f, 0.4f));
+        //     transform.localRotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+        // }
+        // private void Begin4()
+        // {
+        //     transform.localPosition = new Vector3(Random.Range(-0.7f, 0.7f), 0.01f, Random.Range(-0.5f, 0.4f));
+        //     transform.localRotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+        //     
+        //     foreach (var obstacle in obstacles)
+        //     {
+        //         obstacle.SetActive(true);
+        //     }
+        // }
         public override void CollectObservations(VectorSensor sensor)
         {
             var relativePosition = sensingController.RelativeTargetPosition;
@@ -191,6 +233,9 @@ namespace TrajectoryPlanning_TestDemo.CarControl
         
         public override void OnActionReceived(ActionBuffers actionBuffers)
         {
+            var center = selfCollider.center;
+            var targetCenter = targetCollider.center;
+            
             var moveAction = actionBuffers.ContinuousActions[0];
             var steerAction = actionBuffers.ContinuousActions[1];
             
@@ -198,25 +243,40 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             var horizontalInput = Mathf.Clamp(steerAction, -1f, 1f);
             
             _carController.SetInput(verticalInput, horizontalInput, false);
-            
-            switch (_lessonIndex)
+
+            var lessonIndex = (int)_lessonIndex;
+
+            switch (lessonIndex)
             {
-                case <0.5f:
+                case 0 or 1:
                     Reward0();
                     break;
-                case <1.5f:
+                case 6 or 7 or 12 or 13:
                     Reward1();
                     break;
-                case <2.5f:
+                default:
                     Reward2();
                     break;
-                case <3.5f:
-                    Reward3();
-                    break;
-                default:
-                    Reward4();
-                    break;
             }
+            
+            // switch (_lessonIndex)
+            // {
+            //     case <0.5f:
+            //         Reward0();
+            //         break;
+            //     case <1.5f:
+            //         Reward1();
+            //         break;
+            //     case <2.5f:
+            //         Reward2();
+            //         break;
+            //     case <3.5f:
+            //         Reward3();
+            //         break;
+            //     default:
+            //         Reward4();
+            //         break;
+            // }
             
             //RewardPhase2();
         }
@@ -240,8 +300,6 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             
             AddInternalReward(-1f/MaxStep);
         }
-        
-        //Backward
         private void Reward1()
         {
             if (IsParked())
@@ -250,7 +308,7 @@ namespace TrajectoryPlanning_TestDemo.CarControl
                 EndEpisode();
                 return;
             }
-            AddInternalReward(DistanceReward() * 0.3f); // MAX 0.3f
+            AddInternalReward(DistanceReward(true) * 0.3f); // MAX 0.3f
             AddInternalReward(CornerReward() * 0.2f); // MAX 0.2f
             AddInternalReward(AlignmentReward() * 0.2f); // MAX 0.2f
             
@@ -260,45 +318,7 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             
             AddInternalReward(-1f/MaxStep);
         }
-        
-        // Rotate
         private void Reward2()
-        {
-            if (IsParked())
-            {
-                AddInternalReward(2f);
-                EndEpisode();
-                return;
-            }
-            AddInternalReward(DistanceReward(true) * 0.3f); // MAX 0.3f
-            AddInternalReward(CornerReward() * 0.2f); // MAX 0.2f
-            AddInternalReward(AlignmentReward() * 0.2f); // MAX 0.2f
-            
-            var distanceToTarget = Vector3.Distance(transform.localPosition, _targetTransform.localPosition);
-            if(distanceToTarget < 0.2f)
-                AddInternalReward(LowSpeedReward() * 0.2f); // MAX 0.2f
-            
-            AddInternalReward(-1f/MaxStep);
-        }
-        private void Reward3()
-        {
-            if (IsParked())
-            {
-                AddInternalReward(2f);
-                EndEpisode();
-                return;
-            }
-            AddInternalReward(DistanceReward(true) * 0.3f); // MAX 0.3f
-            AddInternalReward(CornerReward() * 0.2f); // MAX 0.2f
-            AddInternalReward(AlignmentReward(true) * 0.2f); // MAX 0.2f
-            
-            var distanceToTarget = Vector3.Distance(transform.localPosition, _targetTransform.localPosition);
-            if(distanceToTarget < 0.2f)
-                AddInternalReward(LowSpeedReward() * 0.2f); // MAX 0.2f
-            
-            AddInternalReward(-1f/MaxStep);
-        }
-        private void Reward4()
         {
             if (IsParked())
             {
@@ -319,7 +339,7 @@ namespace TrajectoryPlanning_TestDemo.CarControl
 
         private void OnTriggerEnter(Collider other)
         {
-            if(other.CompareTag("Obstacle") && _lessonIndex >= 3.5f)
+            if(other.CompareTag("Obstacle"))
             {
                 SetInternalReward(-1.5f);
                 EndEpisode();
