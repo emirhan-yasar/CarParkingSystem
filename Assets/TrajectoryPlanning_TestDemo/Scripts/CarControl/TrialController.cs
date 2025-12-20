@@ -1,5 +1,6 @@
 ﻿using CarPark_CarMovement.CarControl;
 using TMPro;
+using Unity.MLAgents;
 using UnityEngine;
 
 namespace TrajectoryPlanning_TestDemo.CarControl
@@ -23,13 +24,22 @@ namespace TrajectoryPlanning_TestDemo.CarControl
         [SerializeField] private TMP_Text distanceText;
         [SerializeField] private TMP_Text elapsedTimeText;
         [SerializeField] private TMP_Text scoreText;
+        [SerializeField] private TMP_Text angleText;
         
         private float trialTimer = 0f;
         private float startDistance;
+        private DecisionRequester _decisionRequester;
+
+        private void Awake()
+        {
+            _decisionRequester = carAgent.GetComponent<DecisionRequester>();
+        }
 
         private void Start()
         {
             carAgent.enabled = false;
+            _decisionRequester.enabled = false;
+
         }
 
         public void SetCarInitialPosition()
@@ -40,6 +50,7 @@ namespace TrajectoryPlanning_TestDemo.CarControl
 
         public void StartTrial()
         {
+            _decisionRequester.enabled = true;
             carAgent.enabled = true;
             trialTimer = 0f;
             carAgent.OnEpisodeBegin();
@@ -62,6 +73,7 @@ namespace TrajectoryPlanning_TestDemo.CarControl
         {
             Debug.Log("End Episode");
             carAgent.OnEpisodeBegin();
+            _decisionRequester.enabled = false;
             carAgent.enabled = false;
             var distance = (Vector3.Distance(carAgent.transform.position, new Vector3(parkingPlace.position.x,
                 carAgent.transform.position.y, parkingPlace.position.z)) / 10f);
@@ -69,6 +81,7 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             elapsedTimeText.text = $"Elapsed Time: {trialTimer:F4} s";
 
             var angle = Vector3.Angle(parkingPlace.transform.forward, carAgent.transform.forward);
+            angleText.text = $"Angle: {angle:F2}";
 
             var score = CalculateScore(state, distance, angle);
             scoreText.text = $"Score: {score:F2}";

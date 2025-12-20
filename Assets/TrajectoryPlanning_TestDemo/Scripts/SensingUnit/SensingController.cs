@@ -9,6 +9,7 @@ namespace TrajectoryPlanning_TestDemo.SensingUnit
         [SerializeField] private LayerMask obstacleLayerMask;
         [SerializeField] private float sensorResolution = 1f;
         [SerializeField] private float sensorAngle = 15f;
+        [SerializeField] private bool debugMode = false;
         public float Distance => Vector3.Distance(transform.position,
             new Vector3(parkingSpotTransform.position.x, transform.position.y, parkingSpotTransform.position.z));
         public float SignedAngle => Vector3.SignedAngle(transform.forward,
@@ -79,11 +80,13 @@ namespace TrajectoryPlanning_TestDemo.SensingUnit
                 if (Physics.Raycast(transform.position, dir, out RaycastHit hitInfo, 1f, obstacleLayerMask))
                 {
                     hitAny = true;
-                    Debug.DrawRay(transform.position, dir * hitInfo.distance, Color.red);
+                    if(debugMode)
+                        Debug.DrawRay(transform.position, dir * hitInfo.distance, Color.red);
                     if (hitInfo.distance < minDist) minDist = hitInfo.distance;
                 }
                 else
-                    Debug.DrawRay(transform.position, dir * 1, Color.green);
+                    if(debugMode)
+                        Debug.DrawRay(transform.position, dir * 1, Color.green);
             }
 
             return hitAny ? minDist : 1f;
