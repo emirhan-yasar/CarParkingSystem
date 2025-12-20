@@ -7182,15 +7182,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7992983032870365726, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.007
+      value: -0.015
       objectReference: {fileID: 0}
     - target: {fileID: 7992983032870365726, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.19
+      value: 0.022
       objectReference: {fileID: 0}
     - target: {fileID: 7992983032870365726, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.01338133
+      value: 0.9999105
       objectReference: {fileID: 0}
     - target: {fileID: 7992983032870365726, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: m_LocalRotation.x
@@ -7198,7 +7198,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7992983032870365726, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.9999105
+      value: 0.013380816
       objectReference: {fileID: 0}
     - target: {fileID: 7992983032870365726, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: m_LocalRotation.z
@@ -7206,7 +7206,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7992983032870365726, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 541.533
+      value: 721.533
       objectReference: {fileID: 0}
     - target: {fileID: 8150033792864810955, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: m_IsActive
@@ -7226,7 +7226,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8375854074630120586, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: debugMode
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8442774252290769624, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: m_Model
