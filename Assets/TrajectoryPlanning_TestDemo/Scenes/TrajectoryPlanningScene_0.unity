@@ -7110,7 +7110,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7525479268496950580, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: defaultParkingLesson
-      value: 0
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7992983032870365726, guid: a2093fdfb87231344a69ac047dadf292, type: 3}
       propertyPath: m_LocalPosition.x

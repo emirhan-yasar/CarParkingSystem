@@ -69,6 +69,27 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             
             _lessonIndex = Academy.Instance.EnvironmentParameters.GetWithDefault("parking_lesson", defaultParkingLesson);
             var lessonIndex = (int)_lessonIndex;
+            
+            ConfigureScenario(lessonIndex);
+            
+            // Değişkenleri sıfırla
+            _prevAlignment = Mathf.Abs(Vector3.Dot(transform.forward, _targetTransform.forward));
+            _previousInsideCorners = GetCornersInside();
+            _prevDistanceToTarget = Vector3.Distance(transform.localPosition, _targetTransform.localPosition);
+            _initialDistanceToTarget = _prevDistanceToTarget;
+
+            episodeReward = reward;
+            reward = 0f;
+        }
+
+        private void ConfigureScenario(int lessonIndex)
+        {
+            if (lessonIndex > 0 && Random.value < 0.25f)
+            {
+                var randomPreviousLevel = Random.Range(0, lessonIndex); // 0 ile mevcut level arasındaki eski derslerden biri
+                ConfigureScenario(randomPreviousLevel); // Recursive olarak eski dersi çağır
+                return; // Fonksiyondan çık, işlemi bitir.
+            }
 
             foreach (var obstacle in obstacles)
             {
@@ -123,15 +144,6 @@ namespace TrajectoryPlanning_TestDemo.CarControl
                     }
                     break;
             }
-
-            // Değişkenleri sıfırla
-            _prevAlignment = Mathf.Abs(Vector3.Dot(transform.forward, _targetTransform.forward));
-            _previousInsideCorners = GetCornersInside();
-            _prevDistanceToTarget = Vector3.Distance(transform.localPosition, _targetTransform.localPosition);
-            _initialDistanceToTarget = _prevDistanceToTarget;
-
-            episodeReward = reward;
-            reward = 0f;
         }
 
         private void Begin(float minX, float maxX, float minY, float maxY, float minRot, float maxRot)
