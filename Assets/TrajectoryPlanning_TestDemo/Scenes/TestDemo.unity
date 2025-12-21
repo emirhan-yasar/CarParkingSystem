@@ -429,8 +429,8 @@ TrailRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 332861021}
   m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
   m_MotionVectors: 0
@@ -1159,6 +1159,7 @@ MonoBehaviour:
   - {fileID: 1815151376}
   - {fileID: 223764969}
   - {fileID: 930389180}
+  trailRenderer: {fileID: 332861023}
 --- !u!1 &591581948
 GameObject:
   m_ObjectHideFlags: 0
@@ -2760,7 +2761,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1848473917
 MonoBehaviour:
   m_ObjectHideFlags: 0

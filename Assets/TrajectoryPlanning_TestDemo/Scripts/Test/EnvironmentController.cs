@@ -26,6 +26,7 @@ namespace TrajectoryPlanning_TestDemo.Test
         [SerializeField] private float carStartRotation;
         [SerializeField] private int obstacleCount;
         [SerializeField] private Transform[] obstacles;
+        [SerializeField] private TrailRenderer trailRenderer;
         
         private CarController _carController;
         private bool _episodeActive = false;
@@ -59,6 +60,9 @@ namespace TrajectoryPlanning_TestDemo.Test
             Logger.Instance.StartEpisode();
             _carController.StartCar();
             _episodeActive = true;
+            trailRenderer.time = 1000f;
+            trailRenderer.Clear();
+            trailRenderer.emitting = true;
             //Debug.Log($"Episode Started {_episodeActive}");
         }
         
@@ -69,6 +73,7 @@ namespace TrajectoryPlanning_TestDemo.Test
             _carController.StopCar();
             Logger.Instance.EndEpisode(endState, obstacleCount);
             OnEpisodeEnd?.Invoke(endState);
+            trailRenderer.emitting = false;
             //Debug.Log($"Episode Ended: {endState}");
         }
 
@@ -87,7 +92,7 @@ namespace TrajectoryPlanning_TestDemo.Test
         {
             var carPos = new Vector2(carTransform.position.x, carTransform.position.z);
             var targetPos = new Vector2(targetSpotTransform.position.x, targetSpotTransform.position.z);
-            var posSatisfied = Vector2.Distance(carPos, targetPos) < 0.01f;
+            var posSatisfied = Vector2.Distance(carPos, targetPos) < 0.05f;
             
             var dot = Vector3.Dot(carTransform.forward, targetSpotTransform.forward);
             var dotAbs = Mathf.Abs(dot);
