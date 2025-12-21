@@ -70,10 +70,10 @@ namespace TrajectoryPlanning_TestDemo.Test
         {
             if(!_episodeActive) return;
             _episodeActive = false;
+            trailRenderer.emitting = false;
             _carController.StopCar();
             Logger.Instance.EndEpisode(endState, obstacleCount);
             OnEpisodeEnd?.Invoke(endState);
-            trailRenderer.emitting = false;
             //Debug.Log($"Episode Ended: {endState}");
         }
 
