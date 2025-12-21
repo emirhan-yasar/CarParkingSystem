@@ -87,7 +87,7 @@ namespace TrajectoryPlanning_TestDemo.Test
         {
             var carPos = new Vector2(carTransform.position.x, carTransform.position.z);
             var targetPos = new Vector2(targetSpotTransform.position.x, targetSpotTransform.position.z);
-            var posSatisfied = Vector2.Distance(carPos, targetPos) < 0.05f;
+            var posSatisfied = Vector2.Distance(carPos, targetPos) < 0.01f;
             
             var dot = Vector3.Dot(carTransform.forward, targetSpotTransform.forward);
             var dotAbs = Mathf.Abs(dot);
