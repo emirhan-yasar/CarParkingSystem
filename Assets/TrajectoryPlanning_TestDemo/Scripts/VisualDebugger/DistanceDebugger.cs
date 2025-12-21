@@ -19,7 +19,7 @@ namespace TrajectoryPlanning_TestDemo.VisualDebugger
         
         private void Update()
         {
-            
+            CalculateDistance();
         }
 
         private void CalculateDistance()
