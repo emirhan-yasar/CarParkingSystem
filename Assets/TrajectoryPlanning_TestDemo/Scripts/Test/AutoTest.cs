@@ -53,6 +53,15 @@ namespace TrajectoryPlanning_TestDemo.Test
         private float _totalScore;
         private float _oldTimeScale;
 
+        private void OnEnable()
+        {
+            EnvironmentController.OnEpisodeEnd += EndEpisode;
+        }
+        private void OnDisable()
+        {
+            EnvironmentController.OnEpisodeEnd -= EndEpisode;
+        }
+
         public void StartTest()
         {
             _oldTimeScale = Time.timeScale;
@@ -69,8 +78,9 @@ namespace TrajectoryPlanning_TestDemo.Test
             Time.timeScale = _oldTimeScale;
         }
         
-        public void EndEpisode(float score)
+        public void EndEpisode(EndState endState)
         {
+            var score = Logger.Instance.Score;
             _totalScore += score;
             _episodeActive = false;
             StartEpisode();

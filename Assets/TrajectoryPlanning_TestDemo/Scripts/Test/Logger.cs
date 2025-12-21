@@ -42,9 +42,11 @@ namespace TrajectoryPlanning_TestDemo.Test
 
         private float _elapsedTime;
         private float _startDistance;
+        private float _score;
         
         public float ElapsedTime => _elapsedTime;
         public float MaxEpisodeTime => maxEpisodeTime;
+        public float Score => _score;
 
         private void Awake()
         {
@@ -67,9 +69,9 @@ namespace TrajectoryPlanning_TestDemo.Test
             var angle = Vector3.Angle(carTransform.forward, targetSpotTransform.forward);
 
             var score = CalculateScore(endState, _elapsedTime, obstacleCount, _startDistance, finalDistance, angle);
-            
+            _score = score;
             SetUI(finalDistance, angle, _elapsedTime, score);
-            AutoTest.Instance.EndEpisode(score);
+            //AutoTest.Instance.EndEpisode(score);
         }
 
         private float CarDistance()

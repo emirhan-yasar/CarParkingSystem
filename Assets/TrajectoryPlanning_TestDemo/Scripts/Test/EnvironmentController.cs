@@ -1,4 +1,5 @@
-﻿using TrajectoryPlanning_TestDemo.CarControl;
+﻿using System;
+using TrajectoryPlanning_TestDemo.CarControl;
 using UnityEngine;
 
 namespace TrajectoryPlanning_TestDemo.Test
@@ -28,6 +29,8 @@ namespace TrajectoryPlanning_TestDemo.Test
         
         private CarController _carController;
         private bool _episodeActive = false;
+        
+        public static event Action<EndState> OnEpisodeEnd; 
         
         private void Awake()
         {
@@ -65,6 +68,7 @@ namespace TrajectoryPlanning_TestDemo.Test
             _episodeActive = false;
             _carController.StopCar();
             Logger.Instance.EndEpisode(endState, obstacleCount);
+            OnEpisodeEnd?.Invoke(endState);
             //Debug.Log($"Episode Ended: {endState}");
         }
 
