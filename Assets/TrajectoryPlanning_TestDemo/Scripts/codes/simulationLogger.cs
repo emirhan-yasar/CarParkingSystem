@@ -38,7 +38,7 @@ public static class SimulationLogger
     )
     {
         Initialize(); 
-
+        
         // 1. Calculate Score (0-100 scale)
         float finalScore = 0f;
 

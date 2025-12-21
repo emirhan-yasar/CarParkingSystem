@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using TrajectoryPlanning_TestDemo.SensingUnit;
+using TrajectoryPlanning_TestDemo.Test;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Sensors;
@@ -12,25 +13,20 @@ namespace TrajectoryPlanning_TestDemo.CarControl
         [Header("Target Settings")] 
         [SerializeField] private BoxCollider targetCollider;
         [SerializeField] private SensingController sensingController;
-        [SerializeField] private BoxCollider selfCollider;
+        [SerializeField] private Vector2 relativePositionToTarget;
         
         private PlayerControls _playerControls;
         private Vector2 _moveInput;
         
-        private Rigidbody _rigidbody;
         private CarController _carController;
         
-        private Transform _targetTransform;
-        private float _prevDistanceToTarget;
         
         private float _lessonIndex;
         protected override void Awake()
         {
             base.Awake();
-            _rigidbody = GetComponent<Rigidbody>();
             _carController = GetComponent<CarController>();
             _playerControls = new PlayerControls();
-            _targetTransform = targetCollider.transform;
         }
         protected override void OnEnable()
         {
@@ -47,15 +43,6 @@ namespace TrajectoryPlanning_TestDemo.CarControl
         
         public override void OnEpisodeBegin()
         {
-            CurriculumBegin();
-        }
-        
-        private void CurriculumBegin()
-        {
-            _rigidbody.angularVelocity = Vector3.zero;
-            _rigidbody.linearVelocity = Vector3.zero;
-            
-            _prevDistanceToTarget = Vector3.Distance(transform.localPosition, _targetTransform.localPosition);
         }
         
         public override void CollectObservations(VectorSensor sensor)
@@ -107,9 +94,6 @@ namespace TrajectoryPlanning_TestDemo.CarControl
         
         public override void OnActionReceived(ActionBuffers actionBuffers)
         {
-            var center = selfCollider.center;
-            var targetCenter = targetCollider.center;
-            
             var moveAction = actionBuffers.ContinuousActions[0];
             var steerAction = actionBuffers.ContinuousActions[1];
             
@@ -121,16 +105,9 @@ namespace TrajectoryPlanning_TestDemo.CarControl
         
         private void OnTriggerEnter(Collider other)
         {
-            if(other.CompareTag("Obstacle"))
+            if(other.CompareTag("Obstacle") || other.CompareTag("Wall"))
             {
-                EndEpisode();
-                return;
-            }
-
-            if (other.CompareTag("Wall"))
-            {
-                EndEpisode();
-                return;
+                Test.EnvironmentController.Instance.EndEpisode(EndState.HitObstacle);
             }
         }
         
@@ -141,64 +118,10 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             continuousActionsOut[1] = _moveInput.x;
         }
         
-        private bool IsParked(float insideRatioThreshold = 0.95f, float speedThreshold = 0.05f,
-            float alignThreshold = 0.95f, float distanceThreshold = 0.1f)
+        private void OnDrawGizmosSelected()
         {
-            var insideCorners = GetCornersInside();
-            var insideRatio = insideCorners / 8f;
-            
-            var localVel = transform.InverseTransformDirection(_rigidbody.linearVelocity);
-            var speed = new Vector2(localVel.x, localVel.z).magnitude;
-            
-            var forward = transform.forward;
-            var targetForward = _targetTransform.forward;
-            var align = Mathf.Abs(Vector3.Dot(forward, targetForward));
-
-            var l = selfCollider.bounds.center - targetCollider.bounds.center;
-            l.y = 0;
-            var distanceToTargetCenter = l.magnitude;
-            
-            //Debug.Log($"InsideRatio: {insideRatio}, Speed: {speed}, Align: {align}, DistanceToTargetCenter: {distanceToTargetCenter}");
-            
-            return insideRatio >= insideRatioThreshold        
-                   && speed < speedThreshold            
-                   && align > alignThreshold           
-                   && distanceToTargetCenter < distanceThreshold;
+            var relativePosition = transform.position - targetCollider.transform.position;
+            relativePositionToTarget = new Vector2(relativePosition.x, relativePosition.z);
         }
-        
-        private int GetCornersInside()
-        {
-            var cornersInside = 0;
-            foreach (var corner in GetWorldCorners(selfCollider))
-            {
-                var closest = targetCollider.ClosestPoint(corner);
-                if ((closest - corner).sqrMagnitude < 1e-4f)
-                    cornersInside++;
-            }
-
-            return cornersInside;
-        }
-        
-        private static Vector3[] GetWorldCorners(BoxCollider box)
-        {
-            var t = box.transform;
-            var c = box.center;
-            var s = box.size * 0.5f;
-
-            Vector3[] localOffsets =
-            {
-                new Vector3(-s.x, -s.y, -s.z),
-                new Vector3(-s.x, -s.y,  s.z),
-                new Vector3(-s.x,  s.y, -s.z),
-                new Vector3(-s.x,  s.y,  s.z),
-                new Vector3( s.x, -s.y, -s.z),
-                new Vector3( s.x, -s.y,  s.z),
-                new Vector3( s.x,  s.y, -s.z),
-                new Vector3( s.x,  s.y,  s.z),
-            };
-
-            return localOffsets.Select(off => t.TransformPoint(c + off)).ToArray();
-        }
-
     }
 }

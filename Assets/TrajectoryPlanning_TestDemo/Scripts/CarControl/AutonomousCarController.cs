@@ -261,10 +261,10 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             switch (lessonIndex)
             {
                 case 0 or 1:
-                    Reward0();
+                    Reward0(); // Uzaklaşınca ceza ver // Başka tarafa dönerse de ceza ver
                     break;
                 case 6 or 7 or 12 or 13:
-                    Reward1();
+                    Reward1(); 
                     break;
                 default:
                     Reward2();

@@ -33,13 +33,15 @@ namespace TrajectoryPlanning_TestDemo.VisualDebugger
             lineRenderer.SetPosition(0, pointAposition);
             lineRenderer.SetPosition(1, pointBposition);
             
-            var distance = Vector3.Distance(pointAposition, pointBposition) / 10f;
+            var distance = Vector3.Distance(pointAposition, pointBposition);
             distanceText.text = $"{distance:F3} m";
             // Align rotation to face normal direction
             var vectorAB = (pointBposition - pointAposition).normalized;
             var perpVector = Vector3.Cross(vectorAB, Vector3.up).normalized;
             distanceText.transform.rotation = Quaternion.LookRotation(Vector3.down, perpVector);
             distanceText.transform.position = (pointAposition + pointBposition) / 2 - distanceText.transform.up * textDistance;
+            pointA.forward = perpVector;
+            pointB.forward = perpVector;
         }
 
         private void OnDrawGizmos()

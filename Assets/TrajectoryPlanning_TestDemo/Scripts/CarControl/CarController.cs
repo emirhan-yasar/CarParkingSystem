@@ -24,6 +24,27 @@ namespace TrajectoryPlanning_TestDemo.CarControl
         private float _verticalInput;
         private float _horizontalInput;
         private bool _handbrakeInput;
+
+        private bool _movementEnabled = false;
+
+        public void StartCar()
+        {
+            _movementEnabled = true;
+        }
+
+        public void StopCar()
+        {
+            _movementEnabled = false;
+            foreach (var wheel in _wheels)
+            {
+                wheel.SetSteerAngle(0);
+                wheel.SetMotorTorque(0);
+                wheel.SetBrakeTorque(0);
+                wheel.SetHandBrakeTorque(0);
+            }
+            _rigidbody.linearVelocity = Vector3.zero;
+            _rigidbody.angularVelocity = Vector3.zero;
+        }
         
         private void Awake()
         {
@@ -40,6 +61,8 @@ namespace TrajectoryPlanning_TestDemo.CarControl
         }
         private void FixedUpdate()
         {
+            if(!_movementEnabled)
+                return;
             ControlCar();
         }
 
