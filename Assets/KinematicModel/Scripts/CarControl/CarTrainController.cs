@@ -858,26 +858,30 @@ namespace KinematicModel.CarControl
             return r;
         }
 
-        private void OnDrawGizmos()
-        {
-            if(!displayCircles) return;
-            
-            var parkingCircleRadius = GetManeuverCircleRadius(_targetTransform.position, _targetTransform.forward,
-                _carController.maxSteerAngle, out var targetCircleCenterRight, out var targetCircleCenterLeft);
-            Gizmos.color = Color.green;
-            Gizmos.DrawSphere(targetCircleCenterRight, 0.01f);
-            Gizmos.DrawSphere(targetCircleCenterLeft, 0.01f);
-            Gizmos.DrawWireSphere(targetCircleCenterRight, parkingCircleRadius);
-            Gizmos.DrawWireSphere(targetCircleCenterLeft, parkingCircleRadius);
-            
-            var carCircleRadius = GetManeuverCircleRadius(transform.position, transform.forward, _carController.maxSteerAngle,
-                out var carCircleCenterRight, out var carCircleCenterLeft);
-            Gizmos.color = Color.blue;
-            Gizmos.DrawSphere(carCircleCenterRight, 0.01f);
-            Gizmos.DrawSphere(carCircleCenterLeft, 0.01f);
-            Gizmos.DrawWireSphere(carCircleCenterRight, carCircleRadius);
-            Gizmos.DrawWireSphere(carCircleCenterLeft, carCircleRadius);
-            
-        }
+        // private void OnDrawGizmos()
+        // {
+        //     if(!displayCircles) return;
+        //     if(!_carController || !_targetTransform) return;
+        //     var parkingCircleRadius = GetManeuverCircleRadius(_targetTransform.position, _targetTransform.forward,
+        //         _carController.maxSteerAngle, out var targetCircleCenterRight, out var targetCircleCenterLeft);
+        //     Gizmos.color = Color.green;
+        //     Gizmos.DrawSphere(targetCircleCenterRight, 0.01f);
+        //     Gizmos.DrawSphere(targetCircleCenterLeft, 0.01f);
+        //     //Gizmos.DrawWireSphere(targetCircleCenterRight, parkingCircleRadius);
+        //     //Gizmos.DrawWireSphere(targetCircleCenterLeft, parkingCircleRadius);
+        //     UnityEditor.Handles.DrawWireDisc(targetCircleCenterRight ,Vector3.up,parkingCircleRadius);
+        //     UnityEditor.Handles.DrawWireDisc(targetCircleCenterLeft ,Vector3.up,parkingCircleRadius);
+        //     
+        //     var carCircleRadius = GetManeuverCircleRadius(transform.position, transform.forward, _carController.maxSteerAngle,
+        //         out var carCircleCenterRight, out var carCircleCenterLeft);
+        //     Gizmos.color = Color.blue;
+        //     Gizmos.DrawSphere(carCircleCenterRight, 0.01f);
+        //     Gizmos.DrawSphere(carCircleCenterLeft, 0.01f);
+        //     //Gizmos.DrawWireSphere(carCircleCenterRight, carCircleRadius);
+        //     //Gizmos.DrawWireSphere(carCircleCenterLeft, carCircleRadius);
+        //     UnityEditor.Handles.DrawWireDisc(carCircleCenterRight ,Vector3.up,carCircleRadius);
+        //     UnityEditor.Handles.DrawWireDisc(carCircleCenterLeft ,Vector3.up,carCircleRadius);
+        //     
+        // }
     }
 }

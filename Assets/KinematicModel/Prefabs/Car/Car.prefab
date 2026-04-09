@@ -1418,6 +1418,12 @@ MonoBehaviour:
   - position: {x: 0.59707516, y: 0.17729086, z: -0.3609955}
     rotationY: 180
     obstaclesActive: 1
+  - position: {x: 0, y: 0.17729086, z: 0.32184672}
+    rotationY: -120
+    obstaclesActive: 1
+  - position: {x: 0, y: 0.17729086, z: 0.32184672}
+    rotationY: 120
+    obstaclesActive: 1
   isImitationLearning: 0
   targetCollider: {fileID: 0}
   sensingController: {fileID: 5637950903758615254}
