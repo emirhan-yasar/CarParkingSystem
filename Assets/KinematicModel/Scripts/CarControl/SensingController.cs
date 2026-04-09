@@ -2,6 +2,7 @@
 using RootedSurvival.EditorTools;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 namespace KinematicModel.CarControl
 {
@@ -172,8 +173,9 @@ namespace KinematicModel.CarControl
                 //if(debugMode)
                     //Debug.DrawRay(sensorWorldPos, dir * 1, Color.green);
             }
+            var noise = Random.Range(-0.01f, 0.01f);
 
-            return hitAny ? minDist : 1f;
+            return hitAny ? Mathf.Clamp(minDist + noise, 0f, 1f) : 1f;
         }
 
         private void DrawSensorGizmosRays(DistanceSensor sensor)

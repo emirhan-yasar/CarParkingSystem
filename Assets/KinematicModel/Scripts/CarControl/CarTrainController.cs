@@ -369,11 +369,11 @@ namespace KinematicModel.CarControl
                 // 6 Sensors
             }
             
-            // var normalizedSteerAngle = _carController.CurrentSteerAngle / _carController.maxSteerAngle;
-            // sensor.AddObservation(normalizedSteerAngle);
-            //
-            // sensor.AddObservation(_previousSteerAction); // -1 to 1
-            // sensor.AddObservation(_previousMotorAction);
+            var normalizedSteerAngle = _carController.CurrentSteerAngle / _carController.maxSteerAngle;
+            sensor.AddObservation(normalizedSteerAngle);
+            
+            sensor.AddObservation(_previousSteerAction); // -1 to 1
+            sensor.AddObservation(_previousMotorAction);
 
             // Total Observations: 16
         }
@@ -416,8 +416,8 @@ namespace KinematicModel.CarControl
                 return;
             }
 
-            var dR = DistanceReward(onlyWhenGettingCloser) * 0.2f;
-            var cR = CornerReward() * 0.2f;
+            var dR = DistanceReward(onlyWhenGettingCloser) * 0.15f;
+            var cR = CornerReward() * 0.25f;
             var aR = AlignmentReward(onlyWhenImprovingAlignment) * 0.3f;
             //var circleR = CirclePenalty() * 0.2f;
             var pP = 0f;

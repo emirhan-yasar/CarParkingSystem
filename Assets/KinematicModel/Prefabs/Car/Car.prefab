@@ -1329,6 +1329,7 @@ MonoBehaviour:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
   MaxStep: 5000
+  displayCircles: 0
   initialConditions:
   - position: {x: -0.1822023, y: 0.17729086, z: 0.66085464}
     rotationY: 0
@@ -1436,7 +1437,12 @@ MonoBehaviour:
   alignmentReward: 0
   lowSpeedReward: 0
   stepReward: 0
-  circleReward: 0
+  circlePenalty: 0
+  proximityPenalty: 0
+  inactivityPenalty: 0
+  averageSpeedPenalty: 0
+  steeringPenalty: 0
+  motorActionPenalty: 0
   rewardSum: 0
   step: 0
 --- !u!114 &983853901889143215
@@ -1452,7 +1458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
   m_BrainParameters:
-    VectorObservationSize: 16
+    VectorObservationSize: 19
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 2
@@ -2266,6 +2272,12 @@ MonoBehaviour:
   signedAngle: 0
   angle: 0
   relativeTargetPosition: {x: 0, y: 0}
+  DistanceSensor1: 0
+  DistanceSensor2: 0
+  DistanceSensor3: 0
+  DistanceSensor4: 0
+  DistanceSensor5: 0
+  DistanceSensor6: 0
 --- !u!1 &5927174055678302334
 GameObject:
   m_ObjectHideFlags: 0
