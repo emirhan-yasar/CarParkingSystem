@@ -34,7 +34,7 @@ namespace TrajectoryPlanning_TestDemo.CarControl
 
         public void StopCar()
         {
-            _movementEnabled = false;
+            //_movementEnabled = false;
             foreach (var wheel in _wheels)
             {
                 wheel.SetSteerAngle(0);
@@ -49,6 +49,7 @@ namespace TrajectoryPlanning_TestDemo.CarControl
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody>();
+            _movementEnabled = true;    
         }
         private void Start()
         {

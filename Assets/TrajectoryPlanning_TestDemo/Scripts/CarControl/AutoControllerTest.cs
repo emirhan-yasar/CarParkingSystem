@@ -67,6 +67,8 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             sensor.AddObservation(localVelocity.x); // -0.4 to 0.4
             sensor.AddObservation(localVelocity.y); // -0.07 to 0.07
             
+            Debug.Log(localVelocity);
+            
             var yawRate = sensingController.YawRate;
             sensor.AddObservation(yawRate); // -0.5 to 0.5
             
@@ -116,6 +118,7 @@ namespace TrajectoryPlanning_TestDemo.CarControl
             var continuousActionsOut = actionsOut.ContinuousActions;
             continuousActionsOut[0] = _moveInput.y;
             continuousActionsOut[1] = _moveInput.x;
+            //Debug.Log("Move Input: " + _moveInput);
         }
         
         private void OnDrawGizmosSelected()

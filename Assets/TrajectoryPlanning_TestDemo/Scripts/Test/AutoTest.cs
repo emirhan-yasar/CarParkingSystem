@@ -52,6 +52,8 @@ namespace TrajectoryPlanning_TestDemo.Test
         private int _currentTrialIndex;
         private float _totalScore;
         private float _oldTimeScale;
+        
+        private bool _autoTestActive = false;
 
         private void OnEnable()
         {
@@ -64,6 +66,7 @@ namespace TrajectoryPlanning_TestDemo.Test
 
         public void StartTest()
         {
+            _autoTestActive = true;
             _oldTimeScale = Time.timeScale;
             Time.timeScale = timeScale;
             testScores.Clear();
@@ -80,6 +83,7 @@ namespace TrajectoryPlanning_TestDemo.Test
         
         public void EndEpisode(EndState endState)
         {
+            if(!_autoTestActive) return;
             var score = Logger.Instance.Score;
             _totalScore += score;
             _episodeActive = false;
