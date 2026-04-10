@@ -225,68 +225,129 @@ namespace KinematicModel.CarControl
                     Begin(0, 0, -0.5f, 0.4f, -30, 30);
                     break;
                 case 3:
-                    Begin(0, 0, -0.5f, 0.4f, 150, 210);
+                    Begin(0, 0, -0.6f, 0f, 150, 210);
                     break;
                 case 4:
-                    Begin(0, 0, -0.6f, 0.4f, -60, 60);
+                    var leftOrRight = Random.value < 0.5f ? -1 : 1;
+                    var angle = -leftOrRight * Random.Range(30, 60);
+                    var x30 = leftOrRight * 0.2f;
+                    var x60 = leftOrRight * 0.7f;
+                    var t = Mathf.InverseLerp(30, 60, Mathf.Abs(angle));
+                    var baseX = Mathf.Lerp(x30,x60,t);
+                    var y30 = -0.2f;
+                    var y60 = 0;
+                    var baseY = Mathf.Lerp(y30, y60, t);
+                    Begin(baseX - 0.1f, baseX + 0.1f, baseY - 0.2f, baseY + 0.2f, angle-2, angle+2);
                     break;
                 case 5:
-                    Begin(0, 0, -0.6f, 0.4f, 120, 240);
+                    var leftOrRight2 = Random.value < 0.5f ? -1 : 1;
+                    var angle2 = leftOrRight2 * Random.Range(120, 150);
+                    var x302 = leftOrRight2 * 0.2f;
+                    var x602 = leftOrRight2 * 0.7f;
+                    var t2 = Mathf.InverseLerp(120, 150, Mathf.Abs(angle2));
+                    var baseX2 = Mathf.Lerp(x302,x602,t2);
+                    var y302 = -0.2f;
+                    var y602 = 0;
+                    var baseY2 = Mathf.Lerp(y302, y602, t2);
+                    Begin(baseX2 - 0.1f, baseX2 + 0.1f, baseY2 - 0.2f, baseY2 + 0.2f, angle2-2, angle2+2);
                     break;
                 case 6:
-                    Begin(-0.2f, 0.2f, -0.6f, 0.4f, 0, 0);
+                    Begin(-0.2f, 0.2f, -0.6f, 0f, 0, 0);
                     break;
                 case 7:
-                    Begin(-0.2f, 0.2f, -0.6f, 0.4f, 180, 180);
+                    Begin(-0.2f, 0.2f, -0.6f, 0f, 180, 180);
                     break;
                 case 8:
-                    Begin(-0.2f, 0.2f, -0.6f, 0.4f, -30, 30);
+                    Begin(-0.2f, 0.2f, -0.6f, 0f, -30, 30);
                     break;
                 case 9:
-                    Begin(-0.2f, 0.2f, -0.6f, 0.4f, 150, 210);
+                    Begin(-0.2f, 0.2f, -0.6f, 0f, 150, 210);
                     break;
                 case 10:
-                    Begin(-0.2f, 0.2f, -0.6f, 0.4f, -60, 60);
+                    Begin(-0.2f, 0.2f, -0.6f, 0f, -60, 60);
                     break;
                 case 11:
-                    Begin(-0.2f, 0.2f, -0.6f, 0.4f, 120, 240);
+                    Begin(-0.2f, 0.2f, -0.6f, 0f, 120, 240);
                     break;
                 case 12:
-                    Begin(-0.4f, 0.4f, -0.6f, 0.4f, 0, 0);
+                    Begin(-0.4f, 0.4f, -0.6f, 0f, 0, 0);
                     break;
                 case 13:
-                    Begin(-0.4f, 0.4f, -0.6f, 0.4f, 180, 180);
+                    Begin(-0.4f, 0.4f, -0.6f, 0f, 180, 180);
                     break;
                 case 14:
-                    Begin(-0.4f, 0.4f, -0.6f, 0.4f, -30, 30);
+                    Begin(-0.4f, 0.4f, -0.6f, 0f, -30, 30);
                     break;
                 case 15:
-                    Begin(-0.4f, 0.4f, -0.6f, 0.4f, 150, 210);
+                    Begin(-0.4f, 0.4f, -0.6f, 0f, 150, 210);
                     break;
                 case 16:
-                    Begin(-0.4f, 0.4f, -0.6f, 0.4f, -60, 60);
+                    Begin(-0.4f, 0.4f, -0.6f, 0.2f, -60, 60);
                     break;
                 case 17:
-                    Begin(-0.4f, 0.4f, -0.6f, 0.4f, 120, 240);
+                    Begin(-0.4f, 0.4f, -0.6f, 0.2f, 120, 240);
                     break;
                 case 18:
                     Begin(-0.7f, 0.7f, -0.5f, 0.4f, 0, 360);
                     break;
                 case 19:
-                    Begin(-0.7f, 0.7f, -0.5f, 0.4f, 0, 360);
-                    foreach (var obstacle in obstacles)
+                    Begin(-0.7f, 0.7f, -0.7f, 0.2f, 0, 360);
+                    obstacles[0].SetActive(true);
+                    break;
+                case 20:
+                    Begin(-0.7f, 0.7f, -0.7f, 0.2f, 0, 360);
+                    obstacles[0].SetActive(true);
+                    obstacles[1].SetActive(true);
+                    break;
+                case 21:
+                    Begin(-0.7f, 0.7f, -0.7f, 0.2f, 0, 360);
+                    obstacles[0].SetActive(true);
+                    obstacles[1].SetActive(true);
+                    obstacles[2].SetActive(true);
+                    break;
+                case 22:
+                    Begin(-0.7f, 0.7f, -0.7f, 0.2f, 0, 360);
+                    obstacles[0].SetActive(true);
+                    obstacles[1].SetActive(true);
+                    obstacles[2].SetActive(true);
+                    obstacles[3].SetActive(true);
+                    break;
+                case 23:
+                    Begin(-0.7f, 0.7f, -0.6f, 0.6f, 0, 360);
+                    BeginTransformPosRot(_targetTransform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.002f);
+                    break;
+                case 24:
+                    Begin(-0.7f, 0.7f, -0.6f, 0.6f, 0, 360);
+                    BeginTransformPosRot(_targetTransform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.002f);
+                    obstacles[0].SetActive(true);
+                    BeginTransformPosRot(obstacles[0].transform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.05f);
+                    break;
+                case 25:
+                    Begin(-0.7f, 0.7f, -0.6f, 0.6f, 0, 360);
+                    BeginTransformPosRot(_targetTransform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.002f);
+                    for (var i = 0; i < 2; i++)
                     {
-                        obstacle.SetActive(true);
+                        obstacles[i].SetActive(true);
+                        BeginTransformPosRot(obstacles[i].transform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.05f);
+                    }
+                    break;
+                case 26:
+                    Begin(-0.7f, 0.7f, -0.6f, 0.6f, 0, 360);
+                    BeginTransformPosRot(_targetTransform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.002f);
+                    for (var i = 0; i < 3; i++)
+                    {
+                        obstacles[i].SetActive(true);
+                        BeginTransformPosRot(obstacles[i].transform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.05f);
                     }
                     break;
                 default:
                     // Totally Random
-                    Begin(-0.7f, 0.7f, -0.8f, 0.5f, 0, 360);
-                    BeginTransformPosRot(_targetTransform, -0.7f, 0.7f, -0.8f, 0.5f, 0, 360, 0.002f);
+                    Begin(-0.7f, 0.7f, -0.6f, 0.6f, 0, 360);
+                    BeginTransformPosRot(_targetTransform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.002f);
                     foreach (var obstacle in obstacles)
                     {
                         obstacle.SetActive(true);
-                        BeginTransformPosRot(obstacle.transform, -0.7f, 0.7f, -0.8f, 0.5f, 0, 360, 0.05f);
+                        BeginTransformPosRot(obstacle.transform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.05f);
                     }
                     break;
             }

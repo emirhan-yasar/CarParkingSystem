@@ -1253,15 +1253,15 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: 'obstacles.Array.data[0]'
       value: 
-      objectReference: {fileID: 8044685638894291192}
+      objectReference: {fileID: 6096654738495611267}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: 'obstacles.Array.data[1]'
       value: 
-      objectReference: {fileID: 6096654738495611267}
+      objectReference: {fileID: 6609648926096314457}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: 'obstacles.Array.data[2]'
       value: 
-      objectReference: {fileID: 6609648926096314457}
+      objectReference: {fileID: 8044685638894291192}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: 'obstacles.Array.data[3]'
       value: 
