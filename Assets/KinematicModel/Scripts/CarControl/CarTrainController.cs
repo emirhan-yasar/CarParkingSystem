@@ -320,7 +320,7 @@ namespace KinematicModel.CarControl
                     Begin(-0.7f, 0.7f, -0.6f, 0.6f, 0, 360);
                     BeginTransformPosRot(_targetTransform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.002f);
                     obstacles[0].SetActive(true);
-                    BeginTransformPosRot(obstacles[0].transform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.05f);
+                    BeginObstacleRandom(obstacles[0].transform, -0.7f, 0.7f, -0.6f, 0.6f);
                     break;
                 case 25:
                     Begin(-0.7f, 0.7f, -0.6f, 0.6f, 0, 360);
@@ -328,7 +328,7 @@ namespace KinematicModel.CarControl
                     for (var i = 0; i < 2; i++)
                     {
                         obstacles[i].SetActive(true);
-                        BeginTransformPosRot(obstacles[i].transform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.05f);
+                        BeginObstacleRandom(obstacles[i].transform, -0.7f, 0.7f, -0.6f, 0.6f);
                     }
                     break;
                 case 26:
@@ -337,7 +337,7 @@ namespace KinematicModel.CarControl
                     for (var i = 0; i < 3; i++)
                     {
                         obstacles[i].SetActive(true);
-                        BeginTransformPosRot(obstacles[i].transform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.05f);
+                        BeginObstacleRandom(obstacles[i].transform, -0.7f, 0.7f, -0.6f, 0.6f);
                     }
                     break;
                 default:
@@ -347,7 +347,7 @@ namespace KinematicModel.CarControl
                     foreach (var obstacle in obstacles)
                     {
                         obstacle.SetActive(true);
-                        BeginTransformPosRot(obstacle.transform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.05f);
+                        BeginObstacleRandom(obstacle.transform, -0.7f, 0.7f, -0.6f, 0.6f);
                     }
                     break;
             }
@@ -373,6 +373,30 @@ namespace KinematicModel.CarControl
 
             var randomYAngle = Random.Range(minRot, maxRot);
             objTransform.localRotation = Quaternion.Euler(0f, randomYAngle, 0f);
+        }
+
+        private void BeginObstacleRandom(Transform obsTransform, float minX, float maxX, float minY, float maxY)
+        {
+            var maxIterations = 100;
+            var iteration = 0;
+            while (++iteration < maxIterations)
+            {
+                var spawnPosX = Random.Range(minX, maxX);
+                var spawnPosZ = Random.Range(minY, maxY);
+                // check if spawn pos overlaps with target collider
+                var checkPos = new Vector3(spawnPosX, obsTransform.position.y, spawnPosZ);
+                var closestPoint = selfCollider.ClosestPoint(checkPos);
+                var distanceToClosestPoint = Vector3.Distance(closestPoint, checkPos);
+                
+                var closestPointToTarget = targetCollider.ClosestPoint(checkPos);
+                var distanceToTargetClosestPoint = Vector3.Distance(closestPointToTarget, checkPos);
+                
+                if (distanceToClosestPoint > 0.5f && distanceToTargetClosestPoint > 0.5f)
+                {
+                    obsTransform.localPosition = new Vector3(spawnPosX, obsTransform.localPosition.y, spawnPosZ);
+                    break;
+                }
+            }
         }
 
         private void Begin(float minX, float maxX, float minY, float maxY, float minRot, float maxRot)
@@ -412,6 +436,8 @@ namespace KinematicModel.CarControl
 
             var yawRate = sensingController.YawRate;
             sensor.AddObservation(yawRate); // -0.5 to 0.5
+            
+            //Debug.Log($"Pos: {relativePosition}, Dist: {distance}, RelForward: {relativeTargetForward}, HeadingDot: {headingDot}, HeadingCrossY: {headingCrossY}, LocalVel: {localVelocity}, YawRate: {yawRate}");;
 
             // 6 Sensors
 
@@ -430,12 +456,19 @@ namespace KinematicModel.CarControl
                 // 6 Sensors
             }
             
+            //Debug.Log($"Distance Sensors: {string.Join(", ", distanceSensors)}");
+            
             var normalizedSteerAngle = _carController.CurrentSteerAngle / _carController.maxSteerAngle;
             sensor.AddObservation(normalizedSteerAngle);
             
             sensor.AddObservation(_previousSteerAction); // -1 to 1
             sensor.AddObservation(_previousMotorAction);
-
+            
+            // Debug.Log($"Steer Angle: {normalizedSteerAngle}, Previous Steer Action: {_previousSteerAction}, Previous Motor Action: {_previousMotorAction}");
+            //
+            // Debug.Log($"ALL: {relativePosition.x}, {relativePosition.y}, {distance}, {relativeTargetForward.x}, {relativeTargetForward.y}, {headingDot}, {headingCrossY}, {localVelocity.x}, {localVelocity.y}, {yawRate}, " +
+            //           $"{string.Join(", ", distanceSensors)}, {normalizedSteerAngle}, {_previousSteerAction}, {_previousMotorAction}");
+            //
             // Total Observations: 16
         }
 
@@ -443,6 +476,8 @@ namespace KinematicModel.CarControl
         {
             var moveAction = actionBuffers.ContinuousActions[0];
             var steerAction = actionBuffers.ContinuousActions[1];
+            
+            //Debug.Log($"Received Actions - Move: {moveAction}, Steer: {steerAction}");
 
             var verticalInput = Mathf.Clamp(moveAction, -1f, 1f);
             var horizontalInput = Mathf.Clamp(steerAction, -1f, 1f);

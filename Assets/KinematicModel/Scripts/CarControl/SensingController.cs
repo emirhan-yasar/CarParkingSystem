@@ -46,12 +46,12 @@ namespace KinematicModel.CarControl
         
         public float YawRate => _yawRate;
         
-        // public float DistanceSensor1 => GetDistanceSensorReading(distanceSensors[0]);
-        // public float DistanceSensor2 => GetDistanceSensorReading(distanceSensors[1]);
-        // public float DistanceSensor3 => GetDistanceSensorReading(distanceSensors[2]);
-        // public float DistanceSensor4 => GetDistanceSensorReading(distanceSensors[3]);
-        // public float DistanceSensor5 => GetDistanceSensorReading(distanceSensors[4]);
-        // public float DistanceSensor6 => GetDistanceSensorReading(distanceSensors[5]);
+        public float D1 => GetDistanceSensorReading(distanceSensors[0]);
+        public float D2 => GetDistanceSensorReading(distanceSensors[1]);
+        public float D3 => GetDistanceSensorReading(distanceSensors[2]);
+        public float D4 => GetDistanceSensorReading(distanceSensors[3]);
+        public float D5 => GetDistanceSensorReading(distanceSensors[4]);
+        public float D6 => GetDistanceSensorReading(distanceSensors[5]);
         
         // public float DistanceSensor1 => GetDistanceSensorReading(0f);
         // public float DistanceSensor2 => GetDistanceSensorReading(45f);

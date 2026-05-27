@@ -15,6 +15,9 @@ namespace KinematicModel.CarControl
         
         private KinematicCarController _carController;
         
+        private float _previousSteerAction = 0f;
+        private float _previousMotorAction = 0f;
+        
         
         private float _lessonIndex;
         protected override void Awake()
@@ -38,9 +41,12 @@ namespace KinematicModel.CarControl
         
         public override void OnEpisodeBegin()
         {
+            _carController.StartCar();
+            _previousSteerAction = _carController.steerInput;
+            _previousMotorAction = _carController.motorInput;
         }
         
-        public override void CollectObservations(VectorSensor sensor)
+      public override void CollectObservations(VectorSensor sensor)
         {
             var relativePosition = sensingController.RelativeTargetPosition;
             sensor.AddObservation(relativePosition.x); // -0.9 to 0.9
@@ -61,12 +67,13 @@ namespace KinematicModel.CarControl
             var localVelocity = sensingController.LocalVelocity;
             sensor.AddObservation(localVelocity.x); // -0.4 to 0.4
             sensor.AddObservation(localVelocity.y); // -0.07 to 0.07
-            
+
             var yawRate = sensingController.YawRate;
             sensor.AddObservation(yawRate); // -0.5 to 0.5
             
-            // 10 Sensors
-            
+
+            // 6 Sensors
+
             var distanceSensors = new float[]
             {
                 sensingController.DistanceSensor1,
@@ -82,6 +89,11 @@ namespace KinematicModel.CarControl
                 // 6 Sensors
             }
             
+            var normalizedSteerAngle = _carController.CurrentSteerAngle / _carController.maxSteerAngle;
+            sensor.AddObservation(normalizedSteerAngle);
+            
+            sensor.AddObservation(_previousSteerAction); // -1 to 1
+            sensor.AddObservation(_previousMotorAction);
             // Total Observations: 16
         }
         
@@ -95,6 +107,9 @@ namespace KinematicModel.CarControl
 
             _carController.motorInput = verticalInput;
             _carController.steerInput = horizontalInput;
+            
+            _previousSteerAction = horizontalInput;
+            _previousMotorAction = verticalInput;
         }
         
         private void OnTriggerEnter(Collider other)

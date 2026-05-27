@@ -1238,7 +1238,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3684383820812589379}
   - component: {fileID: 7736932190080200608}
-  - component: {fileID: 459835687789644433}
   - component: {fileID: 5538805019894908405}
   - component: {fileID: 983853901889143215}
   - component: {fileID: 4702222033035734806}
@@ -1300,19 +1299,6 @@ MonoBehaviour:
   - {fileID: 1548744960730102709}
   motorInput: 0
   steerInput: 0
---- !u!114 &459835687789644433
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4491308823532615272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e0c898afb354e1a9513471058f67634, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  timeToMove: 1
 --- !u!114 &5538805019894908405
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1473,7 +1459,7 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 0}
+  m_Model: {fileID: 5022602860645237092, guid: 23ad690dc81dd4449b89ae2c0390387e, type: 3}
   m_InferenceDevice: 0
   m_BehaviorType: 0
   m_BehaviorName: AutonomousCar
