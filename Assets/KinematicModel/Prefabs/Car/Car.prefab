@@ -1281,12 +1281,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dece21c28f74e05991bcb7e60f618cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxSpeed: 0.2304
   wheelbase: 0.182
-  maxSpeed: 0.2
   maxSteerAngle: 30
-  startAccelerationRate: 2
-  endAccelerationRate: 2
   steerSpeed: 240
+  accelerationNoiseAmplitude: 0.01
   wheelRadius: 0.0689
   frontWheels:
   - {fileID: 5608705587207812516}
@@ -1299,6 +1298,8 @@ MonoBehaviour:
   - {fileID: 1548744960730102709}
   motorInput: 0
   steerInput: 0
+  _currentState: 3
+  _currentAcceleration: 0
 --- !u!114 &5538805019894908405
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1514,8 +1515,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.20645681, y: 0.19457619, z: 0.29219925}
-  m_Center: {x: -0.0005991347, y: 0.0591679, z: 0.09313339}
+  m_Size: {x: 0.3, y: 0.19457619, z: 0.29219925}
+  m_Center: {x: 0, y: 0.0591679, z: 0.09313339}
 --- !u!114 &3437237305803410270
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1271,10 +1271,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2501209281229619726}
     - target: {fileID: 7736932190080200608, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-      propertyPath: maxSpeed
-      value: 0.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 7736932190080200608, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: maxSteerAngle
       value: 26
       objectReference: {fileID: 0}

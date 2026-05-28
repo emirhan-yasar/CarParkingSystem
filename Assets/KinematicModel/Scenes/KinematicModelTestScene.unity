@@ -9002,14 +9002,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 814777146277498088, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
-      propertyPath: m_Size.x
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 814777146277498088, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
-      propertyPath: m_Center.x
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1426045578292918281, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
@@ -9020,11 +9012,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1495978660908307107, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.029
+      value: 0.0051
       objectReference: {fileID: 0}
     - target: {fileID: 1495978660908307107, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.678
+      value: 0.509
       objectReference: {fileID: 0}
     - target: {fileID: 1495978660908307107, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9043,16 +9035,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
     - target: {fileID: 3045593142956264015, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3045593142956264015, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       propertyPath: m_DeterministicInference
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3045593142956264015, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       propertyPath: m_BrainParameters.VectorObservationSize
       value: 19
-      objectReference: {fileID: 0}
-    - target: {fileID: 5529397724886721600, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
-      propertyPath: maxSpeed
-      value: 0.2304
       objectReference: {fileID: 0}
     - target: {fileID: 5893588523317588228, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9095,8 +9087,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7727771151359184405, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7727771151359184405, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       propertyPath: defaultParkingLesson
-      value: 0
+      value: 19
       objectReference: {fileID: 0}
     - target: {fileID: 8217028555830769377, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       propertyPath: m_IsActive

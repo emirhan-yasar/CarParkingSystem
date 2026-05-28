@@ -21,16 +21,12 @@ namespace KinematicModel.CarControl
             yield return new WaitForSeconds(timeToMove);
             _kinematicCarController.motorInput = 0;
             yield return new WaitForSeconds(2);
-            var endPos = transform.position;
-
-            var distance = Vector3.Distance(startPos, endPos);
-            Debug.Log($"Distance: {distance}");
         }
 
         private void Update()
         {
             
-            //ControlCar();
+            ControlCar();
         }
 
         private void DeterministicMovement()
