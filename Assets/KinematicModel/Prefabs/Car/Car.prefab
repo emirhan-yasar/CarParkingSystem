@@ -1243,6 +1243,7 @@ GameObject:
   - component: {fileID: 4702222033035734806}
   - component: {fileID: 3219489092190340872}
   - component: {fileID: 3437237305803410270}
+  - component: {fileID: 8157006290349847493}
   m_Layer: 0
   m_Name: Car
   m_TagString: Untagged
@@ -1315,7 +1316,7 @@ MonoBehaviour:
   agentParameters:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
-  MaxStep: 5000
+  MaxStep: 7500
   displayCircles: 0
   initialConditions:
   - position: {x: -0.1822023, y: 0.17729086, z: 0.66085464}
@@ -1414,7 +1415,7 @@ MonoBehaviour:
   isImitationLearning: 0
   targetCollider: {fileID: 0}
   sensingController: {fileID: 5637950903758615254}
-  selfCollider: {fileID: 0}
+  selfCollider: {fileID: 8157006290349847493}
   obstacles:
   - {fileID: 0}
   - {fileID: 0}
@@ -1460,7 +1461,7 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 5022602860645237092, guid: 23ad690dc81dd4449b89ae2c0390387e, type: 3}
+  m_Model: {fileID: 5022602860645237092, guid: 7bff6504620d8cd49bd09486ac5f084a, type: 3}
   m_InferenceDevice: 0
   m_BehaviorType: 0
   m_BehaviorName: AutonomousCar
@@ -1532,6 +1533,27 @@ MonoBehaviour:
   DecisionPeriod: 5
   DecisionStep: 0
   TakeActionsBetweenDecisions: 1
+--- !u!65 &8157006290349847493
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4491308823532615272}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.19, y: 0.19457619, z: 0.29219925}
+  m_Center: {x: 0, y: 0.0591679, z: 0.09313339}
 --- !u!1 &4660734808353333031
 GameObject:
   m_ObjectHideFlags: 0

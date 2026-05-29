@@ -14,11 +14,20 @@ namespace KinematicModel.CarControl
     public class CarTrainController : Agent
     {
         [System.Serializable]
+        private struct Movement
+        {
+            public float motor;
+            public float steer;
+            public float time;
+        }
+        
+        [System.Serializable]
         private struct InitialCondition
         {
             [ScenePositionHandle(Space.World,size = 2)] public Vector3 position;
             public float rotationY;
             public bool obstaclesActive;
+            public Movement[] movements;
         }
 
         [SerializeField] private bool displayCircles = false;
@@ -889,7 +898,7 @@ namespace KinematicModel.CarControl
             continuousActionsOut[1] = _moveInput.x;
         }
 
-        private bool IsParked(float insideRatioThreshold = 0.95f, float speedThreshold = 0.05f,
+        private bool IsParked(float insideRatioThreshold = 0.95f, float speedThreshold = 0.01f,
             float alignThreshold = 0.99f, float distanceThreshold = 0.1f)
         {
             var insideCorners = GetCornersInside();

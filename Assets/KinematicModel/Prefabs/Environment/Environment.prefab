@@ -1239,10 +1239,6 @@ PrefabInstance:
       value: Car
       objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-      propertyPath: selfCollider
-      value: 
-      objectReference: {fileID: 814777146277498088}
-    - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
       objectReference: {fileID: 2399509999528243552}
@@ -1292,11 +1288,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
---- !u!65 &814777146277498088 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 2874219305732017120}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1495978660908307107 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3684383820812589379, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
