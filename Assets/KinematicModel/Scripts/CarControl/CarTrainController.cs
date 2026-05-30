@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using RootedSurvival.EditorTools;
 using TrajectoryPlanning_TestDemo.SensingUnit;
@@ -7,6 +9,7 @@ using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Sensors;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 namespace KinematicModel.CarControl
 {
@@ -35,6 +38,7 @@ namespace KinematicModel.CarControl
         [Header("Imitation Learning")] 
         [SerializeField] private InitialCondition[] initialConditions;
         [SerializeField] private bool isImitationLearning = false;
+        [SerializeField] private bool preDefinedMovements = false;
         
         [Header("Target Settings")] [SerializeField]
         private BoxCollider targetCollider;
@@ -46,6 +50,7 @@ namespace KinematicModel.CarControl
 
         private PlayerControls _playerControls;
         private Vector2 _moveInput;
+        private Vector2 _imitationMoveInput;
 
         private Rigidbody _rigidbody;
         private KinematicCarController _carController;
@@ -88,6 +93,8 @@ namespace KinematicModel.CarControl
         private Vector3 _previousPosition;
         private float _previousSteerAction = 0f;
         private float _previousMotorAction = 0f;
+        
+        private Coroutine _imitationCoroutine;
         
 
         private float DistanceToTarget
@@ -201,8 +208,26 @@ namespace KinematicModel.CarControl
                 obstacle.SetActive(imitationScenario.obstaclesActive);
             }
             
+            
+            if(_imitationCoroutine != null)
+                StopCoroutine(_imitationCoroutine);
+            _imitationCoroutine = StartCoroutine(ImitationCoroutine());
+            
             _imitationIndex++;
         }
+
+        private IEnumerator ImitationCoroutine()
+        {
+            var imitationScenario = initialConditions[_imitationIndex];
+            foreach (var movement in imitationScenario.movements)
+            {
+                _imitationMoveInput = new Vector2(movement.steer, movement.motor);
+                yield return new WaitForSeconds(movement.time);
+            }
+            _imitationMoveInput = Vector2.zero;
+            
+            _imitationCoroutine = null;
+        } 
 
         private void ConfigureScenario(int lessonIndex)
         {
@@ -894,6 +919,12 @@ namespace KinematicModel.CarControl
         public override void Heuristic(in ActionBuffers actionsOut)
         {
             var continuousActionsOut = actionsOut.ContinuousActions;
+            if (isImitationLearning && preDefinedMovements)
+            {
+                continuousActionsOut[0] = _imitationMoveInput.y;
+                continuousActionsOut[1] = _imitationMoveInput.x;
+                return;
+            }
             continuousActionsOut[0] = _moveInput.y;
             continuousActionsOut[1] = _moveInput.x;
         }
