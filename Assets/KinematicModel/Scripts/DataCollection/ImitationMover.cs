@@ -49,8 +49,6 @@ namespace KinematicModel.DataCollection
             if(_imitationCoroutine != null)
                 StopCoroutine(_imitationCoroutine);
             _imitationCoroutine = StartCoroutine(ImitationCoroutine());
-            
-            imitationIndex++;
         }
 
         private IEnumerator ImitationCoroutine()
@@ -87,6 +85,17 @@ namespace KinematicModel.DataCollection
                 obstacles[i].transform.localPosition = _initialObstaclePositions[i];
                 obstacles[i].SetActive(false);
             }
+        }
+
+        private void Update()
+        {
+            var moveAction = _imitationMoveInput.y;
+            var steerAction = _imitationMoveInput.x;
+            
+            var verticalInput = Mathf.Clamp(moveAction, -1f, 1f);
+            var horizontalInput = Mathf.Clamp(steerAction, -1f, 1f);
+
+            _carController.SetInput(verticalInput, horizontalInput, false);
         }
     }
 }

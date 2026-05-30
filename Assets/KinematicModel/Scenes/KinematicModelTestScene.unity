@@ -960,22 +960,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1852970313701604744, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
   m_PrefabInstance: {fileID: 6844893984678347398}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &318184485
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 318184478}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2902496c0120472b90269f94a0aec7e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Record: 0
-  NumStepsToRecord: 0
-  DemonstrationName: ReverseManeuver
-  DemonstrationDirectory: Assets/KinematicModel/Demonstrations
 --- !u!114 &318184492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1043,10 +1027,10 @@ MonoBehaviour:
     movements:
     - motor: 1
       steer: 1
-      time: 1.67
+      time: 1.7
     - motor: 1
       steer: -1
-      time: 1.26
+      time: 1.3
     - motor: -1
       steer: 0
       time: 3.6
@@ -1068,7 +1052,7 @@ MonoBehaviour:
       time: 2.8
     - motor: -1
       steer: 0
-      time: 0.5
+      time: 0.45
     - motor: 1
       steer: 0
       time: 0.3
@@ -1078,32 +1062,92 @@ MonoBehaviour:
     movements:
     - motor: 1
       steer: -1
-      time: 3.5
+      time: 3.7
     - motor: -1
       steer: 1
-      time: 2
-    - motor: 1
-      steer: 0.6
-      time: 3
+      time: 1
     - motor: -1
+      steer: 0
+      time: 0.4
+    - motor: 1
+      steer: -1
+      time: 2.65
+    - motor: -1
+      steer: 0
+      time: 0.6
+    - motor: 1
+      steer: 0
+      time: 0.1
+  - position: {x: 0.6726518, y: 0.17729086, z: 0.66085464}
+    rotationY: 0
+    obstaclesActive: 0
+    movements:
+    - motor: -1
+      steer: -1
+      time: 4.3
+    - motor: 1
+      steer: 1
+      time: 1.2
+    - motor: -1
+      steer: -0.7
+      time: 2.3
+    - motor: -1
+      steer: 0
+      time: 0.55
+    - motor: 1
       steer: 0
       time: 0.3
   - position: {x: 0.6726518, y: 0.17729086, z: 0.66085464}
     rotationY: 0
-    obstaclesActive: 0
-    movements: []
-  - position: {x: 0.6726518, y: 0.17729086, z: 0.66085464}
-    rotationY: 0
     obstaclesActive: 1
-    movements: []
+    movements:
+    - motor: -1
+      steer: -1
+      time: 4.3
+    - motor: 1
+      steer: 1
+      time: 1.2
+    - motor: -1
+      steer: -0.7
+      time: 2.3
+    - motor: -1
+      steer: 0
+      time: 0.55
+    - motor: 1
+      steer: 0
+      time: 0.3
   - position: {x: 0.6726518, y: 0.17729086, z: 0.66085464}
     rotationY: 180
     obstaclesActive: 0
-    movements: []
+    movements:
+    - motor: 1
+      steer: 0.9
+      time: 4
+    - motor: -1
+      steer: -1
+      time: 1.2
+    - motor: 1
+      steer: 0.96
+      time: 2.6
+    - motor: -1
+      steer: 0
+      time: 0.3
   - position: {x: 0.6726518, y: 0.17729086, z: 0.66085464}
     rotationY: 180
     obstaclesActive: 1
-    movements: []
+    movements:
+    - motor: 1
+      steer: 0.9
+      time: 4
+    - motor: -1
+      steer: -1
+      time: 1.2
+    - motor: 1
+      steer: 0.96
+      time: 2.6
+    - motor: -1
+      steer: 0
+      time: 0.3
   - position: {x: 0.0007857084, y: 0.17729086, z: 0.090041585}
     rotationY: 90
     obstaclesActive: 0
@@ -1188,7 +1232,7 @@ MonoBehaviour:
     rotationY: 120
     obstaclesActive: 1
     movements: []
-  imitationIndex: 0
+  imitationIndex: 10
   obstacles:
   - {fileID: 1972414936}
   - {fileID: 1049982218}
@@ -9706,16 +9750,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Environment
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 599192213428633790, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
+    - {fileID: 6669257237757839346, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
+    - {fileID: 7727771151359184405, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
+    - {fileID: 3045593142956264015, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1852970313701604744, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       insertIndex: 2
       addedObject: {fileID: 318184492}
-    - targetCorrespondingSourceObject: {fileID: 1852970313701604744, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
-      insertIndex: 7
-      addedObject: {fileID: 318184485}
   m_SourcePrefab: {fileID: 100100000, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
