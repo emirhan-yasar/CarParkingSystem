@@ -13,26 +13,24 @@ using Random = UnityEngine.Random;
 
 namespace KinematicModel.CarControl
 {
+    [System.Serializable]
+    public struct Movement
+    {
+        public float motor;
+        public float steer;
+        public float time;
+    }
+    [System.Serializable]
+    public struct InitialCondition
+    {
+        [ScenePositionHandle(Space.World,size = 2)] public Vector3 position;
+        public float rotationY;
+        public bool obstaclesActive;
+        public Movement[] movements;
+    }
     [RequireComponent(typeof(KinematicCarController))]
     public class CarTrainController : Agent
     {
-        [System.Serializable]
-        private struct Movement
-        {
-            public float motor;
-            public float steer;
-            public float time;
-        }
-        
-        [System.Serializable]
-        private struct InitialCondition
-        {
-            [ScenePositionHandle(Space.World,size = 2)] public Vector3 position;
-            public float rotationY;
-            public bool obstaclesActive;
-            public Movement[] movements;
-        }
-
         [SerializeField] private bool displayCircles = false;
 
         [Header("Imitation Learning")] 
