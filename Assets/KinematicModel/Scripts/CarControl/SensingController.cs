@@ -39,8 +39,26 @@ namespace KinematicModel.CarControl
                 return new Vector2(forward.x, forward.z);
             }
         }
-        public float HeadingDot => Vector3.Dot(transform.forward, (parkingSpotTransform.position - transform.position).normalized);
-        public float HeadingCrossY => Vector3.Cross(transform.forward, (parkingSpotTransform.position - transform.position).normalized).y;
+
+        public float HeadingDot
+        {
+            get
+            {
+                var targetVec = (parkingSpotTransform.position - transform.position);
+                targetVec.y = 0;
+                return Vector3.Dot(transform.forward, targetVec.normalized);
+            }
+        }
+
+        public float HeadingCrossY
+        {
+            get
+            {
+                var targetVec = (parkingSpotTransform.position - transform.position);
+                targetVec.y = 0;
+                return Vector3.Cross(transform.forward, targetVec.normalized).y;
+            }
+        }
 
         public Vector2 LocalVelocity => _localVelocity;
         
