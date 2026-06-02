@@ -1883,7 +1883,7 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 5022602860645237092, guid: 7bff6504620d8cd49bd09486ac5f084a, type: 3}
+  m_Model: {fileID: 5022602860645237092, guid: 6eb553bf7f30c294f8da519ae383788d, type: 3}
   m_InferenceDevice: 0
   m_BehaviorType: 0
   m_BehaviorName: AutonomousCar

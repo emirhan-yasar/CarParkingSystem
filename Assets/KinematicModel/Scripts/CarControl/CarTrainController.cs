@@ -57,6 +57,7 @@ namespace KinematicModel.CarControl
         private int _previousInsideCorners;
         private float _prevDistanceToTarget;
         private float _prevAlignment;
+        private float _prevDotToTarget;
 
         //private float _verticalInput;
         //private float _horizontalInput;
@@ -140,6 +141,8 @@ namespace KinematicModel.CarControl
 
         private void CurriculumBegin()
         {
+            _caseTooClose = false;
+            
             _carController.ResetCar();
 
             _lessonIndex =
@@ -193,6 +196,8 @@ namespace KinematicModel.CarControl
             _previousSteerAction = _carController.steerInput;
             _previousMotorAction = _carController.motorInput;
         }
+
+        
         
         private void ConfigureImitationLearningScenario()
         {
@@ -451,9 +456,26 @@ namespace KinematicModel.CarControl
             _carController.StartCar();
         }
 
+        // private long totalSteps;
+        // private float initialTime;
+        //
+        // private void Start()
+        // {
+        //     initialTime = Time.unscaledTime;
+        // }
+
         public override void CollectObservations(VectorSensor sensor)
         {
             step++;
+            // totalSteps++;
+            // var elapsedTime = Time.unscaledTime - initialTime;
+            // if (elapsedTime > 1f)
+            // {
+            //     Debug.Log($"Steps per second: {totalSteps / elapsedTime}");
+            //     totalSteps = 0;
+            //     initialTime = Time.unscaledTime;
+            // }
+            
             var relativePosition = sensingController.RelativeTargetPosition;
             sensor.AddObservation(relativePosition.x); // -0.9 to 0.9
             sensor.AddObservation(relativePosition.y); // -1.3 to 0
@@ -543,8 +565,9 @@ namespace KinematicModel.CarControl
                         Reward0(true, false); // Uzaklaşınca ceza verme // Başka tarafa dönünce de ceza verme
                         break;
                 }
+            
         }
-
+        
         //Forward
         private void Reward0(bool onlyWhenGettingCloser = false, bool onlyWhenImprovingAlignment = false)
         {
@@ -612,10 +635,13 @@ namespace KinematicModel.CarControl
             rewardSum = distanceReward + cornerReward + alignmentReward + lowSpeedReward + stepReward + circlePenalty +
                         proximityPenalty + inactivityPenalty + averageSpeedPenalty + steeringPenalty + motorActionPenalty;
             
-            var dotTarget = Vector3.Dot(transform.forward, _targetTransform.forward);
-            var dotDist = sensingController.HeadingDot;
-            var dot = dotDist * dotTarget;
-            if(distanceToTarget < 0.2f && dot < 0.9f)
+            var dotTarget = Mathf.Abs(Vector3.Dot(transform.forward, _targetTransform.forward));
+            var dotDist = Mathf.Abs(sensingController.HeadingDot);
+            var closeToTarget = distanceToTarget < 0.2f;
+            var badAlignment = dotTarget < 0.9f;
+            var facingBadDirection = dotDist < 0.9f;
+
+            if (closeToTarget && (badAlignment || facingBadDirection))
                 _caseTooClose = true;
         }
         
@@ -666,14 +692,10 @@ namespace KinematicModel.CarControl
             AddInternalReward(aSP); // MAX -0.2f
             AddInternalReward(sP); // MAX ??
             AddInternalReward(mAP); // MAX ??
+            
+            
 
             var distanceToTarget = DistanceToTarget;
-            if (distanceToTarget < 0.2f)
-            {
-                var lsR = LowSpeedReward() * 0.2f;
-                lowSpeedReward += lsR;
-                AddInternalReward(lsR); // MAX 0.2f
-            }
 
             var sR = -1f / MaxStep;
             stepReward += sR;
@@ -682,10 +704,16 @@ namespace KinematicModel.CarControl
             rewardSum = distanceReward + cornerReward + alignmentReward + lowSpeedReward + stepReward + circlePenalty +
                         proximityPenalty + inactivityPenalty + averageSpeedPenalty + steeringPenalty + motorActionPenalty;
             
-            var dotTarget = Vector3.Dot(transform.forward, _targetTransform.forward);
-            var dotDist = sensingController.HeadingDot;
-            var dot = dotDist * dotTarget;
-            if(distanceToTarget > 0.4f || dot > 0.9f)
+            var dotTarget = Mathf.Abs(Vector3.Dot(transform.forward, _targetTransform.forward));
+            var dotDist = Mathf.Abs(sensingController.HeadingDot);
+            var farFromTarget = distanceToTarget > 0.4f;
+            var goodAlignment = dotTarget > 0.9f;
+            var facingGoodDirection = dotDist > 0.9f;
+
+            var dotTargetReward = HeadingReward(dotDist);
+            AddInternalReward(dotTargetReward * 0.2f);
+
+            if (farFromTarget || (goodAlignment && facingGoodDirection))
                 _caseTooClose = false;
         }
         
@@ -870,6 +898,18 @@ namespace KinematicModel.CarControl
                 rewardToReturn = (alignment - _prevAlignment);
                 _prevAlignment = alignment;
             }
+
+            return rewardToReturn;
+        }
+
+        private float HeadingReward(float dotDist)
+        {
+            var alignment = dotDist; 
+
+            var rewardToReturn = 0f;
+            
+            rewardToReturn = (alignment - _prevDotToTarget);
+            _prevDotToTarget = alignment;
 
             return rewardToReturn;
         }
