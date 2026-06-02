@@ -9020,7 +9020,7 @@ PrefabInstance:
     - target: {fileID: 3045593142956264015, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 5022602860645237092, guid: e01f5cc6c375887448bf2882c07eac11, type: 3}
     - target: {fileID: 5893588523317588228, guid: 71ac5904a78ec8c4889ce4eea8877f44, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

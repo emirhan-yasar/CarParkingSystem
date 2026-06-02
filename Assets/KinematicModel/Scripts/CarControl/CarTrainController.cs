@@ -324,45 +324,45 @@ namespace KinematicModel.CarControl
                 case 17:
                     Begin(-0.4f, 0.4f, -0.6f, 0.2f, 120, 240);
                     break;
+                // case 18:
+                //     Begin(-0.15f, 0.15f, 0.5f, 0.65f, 0, 360);
+                //     break;
                 case 18:
-                    Begin(-0.15f, 0.15f, 0.5f, 0.65f, 0, 360);
+                    Begin(-0.7f, 0.7f, -0.5f, 0.4f, 0, 360);
                     break;
                 case 19:
-                    Begin(-0.7f, 0.7f, -0.5f, 0.4f, 0, 360);
+                    Begin(-0.7f, 0.7f, -0.7f, 0.2f, 0, 360);
+                    obstacles[0].SetActive(true);
                     break;
                 case 20:
                     Begin(-0.7f, 0.7f, -0.7f, 0.2f, 0, 360);
                     obstacles[0].SetActive(true);
+                    obstacles[1].SetActive(true);
                     break;
                 case 21:
                     Begin(-0.7f, 0.7f, -0.7f, 0.2f, 0, 360);
                     obstacles[0].SetActive(true);
                     obstacles[1].SetActive(true);
+                    obstacles[2].SetActive(true);
                     break;
                 case 22:
                     Begin(-0.7f, 0.7f, -0.7f, 0.2f, 0, 360);
                     obstacles[0].SetActive(true);
                     obstacles[1].SetActive(true);
                     obstacles[2].SetActive(true);
-                    break;
-                case 23:
-                    Begin(-0.7f, 0.7f, -0.7f, 0.2f, 0, 360);
-                    obstacles[0].SetActive(true);
-                    obstacles[1].SetActive(true);
-                    obstacles[2].SetActive(true);
                     obstacles[3].SetActive(true);
                     break;
-                case 24:
+                case 23:
                     Begin(-0.7f, 0.7f, -0.6f, 0.6f, 0, 360);
                     BeginTransformPosRot(_targetTransform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.002f);
                     break;
-                case 25:
+                case 24:
                     Begin(-0.7f, 0.7f, -0.6f, 0.6f, 0, 360);
                     BeginTransformPosRot(_targetTransform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.002f);
                     obstacles[0].SetActive(true);
                     BeginObstacleRandom(obstacles[0].transform, -0.7f, 0.7f, -0.6f, 0.6f);
                     break;
-                case 26:
+                case 25:
                     Begin(-0.7f, 0.7f, -0.6f, 0.6f, 0, 360);
                     BeginTransformPosRot(_targetTransform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.002f);
                     for (var i = 0; i < 2; i++)
@@ -371,7 +371,7 @@ namespace KinematicModel.CarControl
                         BeginObstacleRandom(obstacles[i].transform, -0.7f, 0.7f, -0.6f, 0.6f);
                     }
                     break;
-                case 27:
+                case 26:
                     Begin(-0.7f, 0.7f, -0.6f, 0.6f, 0, 360);
                     BeginTransformPosRot(_targetTransform, -0.7f, 0.7f, -0.6f, 0.6f, 0, 360, 0.002f);
                     for (var i = 0; i < 3; i++)
@@ -528,9 +528,9 @@ namespace KinematicModel.CarControl
 
             var lessonIndex = (int)_lessonIndex;
 
-            if(_caseTooClose)
-                CaseTooCloseReward();
-            else
+            //if(_caseTooClose)
+                //CaseTooCloseReward();
+            //else
                 switch (lessonIndex)
                 {
                     case 0 or 1:
