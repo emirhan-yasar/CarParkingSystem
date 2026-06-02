@@ -508,6 +508,8 @@ namespace KinematicModel.CarControl
             // Total Observations: 16
         }
 
+        private bool _caseTooClose = false;
+        
         public override void OnActionReceived(ActionBuffers actionBuffers)
         {
             var moveAction = actionBuffers.ContinuousActions[0];
@@ -522,18 +524,21 @@ namespace KinematicModel.CarControl
 
             var lessonIndex = (int)_lessonIndex;
 
-            switch (lessonIndex)
-            {
-                case 0 or 1:
-                    Reward0(); // Uzaklaşınca ceza ver // Başka tarafa dönerse de ceza ver
-                    break;
-                case 6 or 7 or 12 or 13:
-                    Reward0(true); // Uzaklaşınca ceza verme // Başka tarafa dönerse ceza ver
-                    break;
-                default:
-                    Reward0(true, false); // Uzaklaşınca ceza verme // Başka tarafa dönünce de ceza verme
-                    break;
-            }
+            if(_caseTooClose)
+                CaseTooCloseReward();
+            else
+                switch (lessonIndex)
+                {
+                    case 0 or 1:
+                        Reward0(); // Uzaklaşınca ceza ver // Başka tarafa dönerse de ceza ver
+                        break;
+                    case 6 or 7 or 12 or 13:
+                        Reward0(true); // Uzaklaşınca ceza verme // Başka tarafa dönerse ceza ver
+                        break;
+                    default:
+                        Reward0(true, false); // Uzaklaşınca ceza verme // Başka tarafa dönünce de ceza verme
+                        break;
+                }
         }
 
         //Forward
@@ -602,6 +607,82 @@ namespace KinematicModel.CarControl
 
             rewardSum = distanceReward + cornerReward + alignmentReward + lowSpeedReward + stepReward + circlePenalty +
                         proximityPenalty + inactivityPenalty + averageSpeedPenalty + steeringPenalty + motorActionPenalty;
+            
+            var dotTarget = Vector3.Dot(transform.forward, _targetTransform.forward);
+            var dotDist = sensingController.HeadingDot;
+            var dot = dotDist * dotTarget;
+            if(distanceToTarget < 0.2f && dot < 0.9f)
+                _caseTooClose = true;
+        }
+        
+        private void CaseTooCloseReward(bool onlyWhenGettingCloser = false, bool onlyWhenImprovingAlignment = false)
+        {
+            if (IsParked())
+            {
+                endEpisodeReward += 2f;
+                AddInternalReward(2f);
+                EndEpisode();
+                rewardSum += endEpisodeReward;
+                return;
+            }
+
+            var dR = -DistanceReward(onlyWhenGettingCloser) * 0.15f;
+            var aR = AlignmentReward(onlyWhenImprovingAlignment) * 0.3f;
+            //var circleR = CirclePenalty() * 0.2f;
+            var pP = 0f;
+            pP += ProximityPenalty(sensingController.DistanceSensor1) * 0.2f;
+            pP += ProximityPenalty(sensingController.DistanceSensor2) * 0.2f;
+            pP += ProximityPenalty(sensingController.DistanceSensor3) * 0.2f;
+            pP += ProximityPenalty(sensingController.DistanceSensor4) * 0.2f;
+            pP += ProximityPenalty(sensingController.DistanceSensor5) * 0.2f;
+            pP += ProximityPenalty(sensingController.DistanceSensor6) * 0.2f;
+            
+            var distToTarget = DistanceToTarget;
+            
+            var iP = InactivityPenalty(distToTarget, sensingController.LocalVelocity.magnitude) * 0.2f;
+            var aSP = AverageSpeedPenalty(distToTarget) * 0.2f;
+            var sP = SteerActionPenalty();
+            var mAP = MotorActionPenalty();
+            
+            distanceReward += dR;
+            alignmentReward += aR;
+            //circlePenalty += circleR;
+            proximityPenalty += pP;
+            inactivityPenalty += iP;
+            averageSpeedPenalty += aSP;
+            steeringPenalty += sP;
+            motorActionPenalty += mAP;
+            
+            
+            AddInternalReward(dR); // MAX 0.3f
+            AddInternalReward(aR); // MAX 0.2f
+            //AddInternalReward(circleR); // MAX -0.2f
+            AddInternalReward(pP); // MAX -0.2f (if all sensors are triggered at the same time)
+            AddInternalReward(iP); // MAX -0.2f
+            AddInternalReward(aSP); // MAX -0.2f
+            AddInternalReward(sP); // MAX ??
+            AddInternalReward(mAP); // MAX ??
+
+            var distanceToTarget = DistanceToTarget;
+            if (distanceToTarget < 0.2f)
+            {
+                var lsR = LowSpeedReward() * 0.2f;
+                lowSpeedReward += lsR;
+                AddInternalReward(lsR); // MAX 0.2f
+            }
+
+            var sR = -1f / MaxStep;
+            stepReward += sR;
+            AddInternalReward(sR);
+
+            rewardSum = distanceReward + cornerReward + alignmentReward + lowSpeedReward + stepReward + circlePenalty +
+                        proximityPenalty + inactivityPenalty + averageSpeedPenalty + steeringPenalty + motorActionPenalty;
+            
+            var dotTarget = Vector3.Dot(transform.forward, _targetTransform.forward);
+            var dotDist = sensingController.HeadingDot;
+            var dot = dotDist * dotTarget;
+            if(distanceToTarget > 0.4f || dot > 0.9f)
+                _caseTooClose = false;
         }
         
         // private void Reward1()
