@@ -230,12 +230,16 @@ namespace KinematicModel.CarControl
 
         private void ConfigureScenario(int lessonIndex)
         {
-            if (lessonIndex > 0 && Random.value < 0.25f)
+            if (lessonIndex >= 0 && Random.value < 0.25f)
             {
                 var randomPreviousLevel =
                     Random.Range(0, lessonIndex); // 0 ile mevcut level arasındaki eski derslerden biri
                 ConfigureScenario(randomPreviousLevel); // Recursive olarak eski dersi çağır
                 return; // Fonksiyondan çık, işlemi bitir.
+                
+                // var randomLevel = Random.Range(0, 27); // 0 ile 26 arasındaki herhangi bir dersi seç (27 dahil değil)
+                // ConfigureScenario(randomLevel);
+                // return;
             }
 
             foreach (var obstacle in obstacles)
