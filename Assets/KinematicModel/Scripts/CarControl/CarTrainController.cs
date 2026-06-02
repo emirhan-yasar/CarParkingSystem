@@ -136,6 +136,7 @@ namespace KinematicModel.CarControl
         {
             CurriculumBegin();
         }
+        
 
         private void CurriculumBegin()
         {
@@ -320,10 +321,10 @@ namespace KinematicModel.CarControl
                     Begin(-0.4f, 0.4f, -0.6f, 0.2f, 120, 240);
                     break;
                 case 18:
-                    Begin(-0.7f, 0.7f, -0.5f, 0.4f, 0, 360);
+                    Begin(-0.15f, 0.15f, 0.5f, 0.65f, 0, 360);
                     break;
                 case 19:
-                    Begin(-0.15f, 0.15f, 0.5f, 0.65f, 0, 360);
+                    Begin(-0.7f, 0.7f, -0.5f, 0.4f, 0, 360);
                     break;
                 case 20:
                     Begin(-0.7f, 0.7f, -0.7f, 0.2f, 0, 360);
