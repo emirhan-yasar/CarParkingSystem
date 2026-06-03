@@ -184,7 +184,7 @@ namespace KinematicModel.CarControl
             transform.rotation = Quaternion.Euler(0f, _heading * Mathf.Rad2Deg, 0f);
 
             // 5. Update wheel visuals
-            UpdateWheels();
+            //UpdateWheels();
         }
 
         private void UpdateWheels()

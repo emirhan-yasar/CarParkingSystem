@@ -1316,7 +1316,7 @@ MonoBehaviour:
   agentParameters:
     maxStep: 0
   hasUpgradedFromAgentParameters: 1
-  MaxStep: 10000
+  MaxStep: 1000
   displayCircles: 0
   initialConditions:
   - position: {x: -0.1822023, y: 0.17729086, z: 0.66085464}
@@ -1328,7 +1328,7 @@ MonoBehaviour:
       time: 1.65
     - motor: -1
       steer: -1
-      time: 1.25
+      time: 1.22
     - motor: 1
       steer: 0
       time: 2.75
@@ -1395,7 +1395,7 @@ MonoBehaviour:
       time: 1.5
     - motor: -1
       steer: 0.6
-      time: 2.8
+      time: 2.7
     - motor: -1
       steer: 0
       time: 0.45
@@ -1883,7 +1883,7 @@ MonoBehaviour:
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 5022602860645237092, guid: 6eb553bf7f30c294f8da519ae383788d, type: 3}
+  m_Model: {fileID: 0}
   m_InferenceDevice: 0
   m_BehaviorType: 0
   m_BehaviorName: AutonomousCar

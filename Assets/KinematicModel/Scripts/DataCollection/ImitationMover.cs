@@ -13,6 +13,7 @@ namespace KinematicModel.DataCollection
         [SerializeField] private int imitationIndex;
         [SerializeField] private GameObject[] obstacles;
         [SerializeField] private BoxCollider targetCollider;
+        [SerializeField] private int decisionInterval = 5;
         
         private Coroutine _imitationCoroutine;
         private Vector2 _imitationMoveInput;
@@ -21,7 +22,7 @@ namespace KinematicModel.DataCollection
         private Vector3 _initialTargetPosition;
         private Quaternion _initialTargetRotation;
         private Vector3[] _initialObstaclePositions;
-
+        private int _decisionCounter;
         private void Start()
         {
             _targetTransform = targetCollider.transform;
@@ -73,6 +74,9 @@ namespace KinematicModel.DataCollection
             var randomYAngle = Random.Range(minRot, maxRot);
             transform.localRotation = Quaternion.Euler(0f, randomYAngle, 0f);
             _carController.StartCar();
+            _decisionCounter = decisionInterval;
+            _imitationMoveInput = Vector2.zero;
+            _carController.ResetCar();
         }
         
         private void ResetPositions()
@@ -87,8 +91,12 @@ namespace KinematicModel.DataCollection
             }
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
+            _decisionCounter++;
+            if(_decisionCounter < decisionInterval)
+                return;
+            _decisionCounter = 0;
             var moveAction = _imitationMoveInput.y;
             var steerAction = _imitationMoveInput.x;
             
