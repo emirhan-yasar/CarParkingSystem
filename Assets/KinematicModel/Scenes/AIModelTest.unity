@@ -584,7 +584,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -660,7 +660,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 609289730}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -764,11 +764,6 @@ MonoBehaviour:
   NumStepsToRecord: 0
   DemonstrationName: ReverseManeuver
   DemonstrationDirectory: Assets/KinematicModel/Demonstrations
---- !u!65 &609289730 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 576586433}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &611367036
 GameObject:
   m_ObjectHideFlags: 0
@@ -1048,7 +1043,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -1124,7 +1119,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 1575108114}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -1400,11 +1395,6 @@ MonoBehaviour:
   NumStepsToRecord: 0
   DemonstrationName: ReverseManeuver
   DemonstrationDirectory: Assets/KinematicModel/Demonstrations
---- !u!65 &1575108114 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 1293971620}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1610491713
 GameObject:
   m_ObjectHideFlags: 0
@@ -4099,7 +4089,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -4175,7 +4165,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 8727613147827669351}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -4236,11 +4226,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8727613147827669352}
   m_SourcePrefab: {fileID: 100100000, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
---- !u!65 &8727613147827669351 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 8727613147827669350}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8727613147827669352
 MonoBehaviour:
   m_ObjectHideFlags: 0

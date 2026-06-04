@@ -334,11 +334,6 @@ MonoBehaviour:
   NumStepsToRecord: 0
   DemonstrationName: ReverseManeuver
   DemonstrationDirectory: Assets/KinematicModel/Demonstrations
---- !u!65 &46167576 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 2140730665}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &53507811
 GameObject:
   m_ObjectHideFlags: 0
@@ -689,7 +684,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -765,7 +760,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 2090693144}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -1074,7 +1069,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -1150,7 +1145,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 254428369}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -1230,11 +1225,6 @@ MonoBehaviour:
 --- !u!1 &254428368 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4491308823532615272, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 254428365}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &254428369 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
   m_PrefabInstance: {fileID: 254428365}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &254428370
@@ -2467,7 +2457,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -2543,7 +2533,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 609289730}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -2623,7 +2613,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -2699,7 +2689,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 595056975}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -2779,11 +2769,6 @@ MonoBehaviour:
 --- !u!1 &595056974 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4491308823532615272, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 595056971}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &595056975 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
   m_PrefabInstance: {fileID: 595056971}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &595056976
@@ -2948,11 +2933,6 @@ MonoBehaviour:
   NumStepsToRecord: 0
   DemonstrationName: ReverseManeuver
   DemonstrationDirectory: Assets/KinematicModel/Demonstrations
---- !u!65 &609289730 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 576586433}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &611367036
 GameObject:
   m_ObjectHideFlags: 0
@@ -3026,7 +3006,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -3102,7 +3082,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 611509853}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -3182,11 +3162,6 @@ MonoBehaviour:
 --- !u!1 &611509852 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4491308823532615272, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 611509849}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &611509853 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
   m_PrefabInstance: {fileID: 611509849}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &611509854
@@ -3440,11 +3415,6 @@ MonoBehaviour:
   NumStepsToRecord: 0
   DemonstrationName: ReverseManeuver
   DemonstrationDirectory: Assets/KinematicModel/Demonstrations
---- !u!65 &730388002 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 1871568890}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &813345910
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3464,7 +3434,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -3540,7 +3510,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 813345914}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -3620,11 +3590,6 @@ MonoBehaviour:
 --- !u!1 &813345913 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4491308823532615272, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 813345910}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &813345914 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
   m_PrefabInstance: {fileID: 813345910}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &813345915
@@ -3768,7 +3733,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -3844,7 +3809,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 859047251}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -3924,11 +3889,6 @@ MonoBehaviour:
 --- !u!1 &859047250 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4491308823532615272, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 859047247}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &859047251 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
   m_PrefabInstance: {fileID: 859047247}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &859047252
@@ -5296,7 +5256,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -5372,7 +5332,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 2116510821}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -5452,7 +5412,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -5528,7 +5488,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 1575108114}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -6934,7 +6894,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -7010,7 +6970,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 2049008043}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -7114,11 +7074,6 @@ MonoBehaviour:
   NumStepsToRecord: 0
   DemonstrationName: ReverseManeuver
   DemonstrationDirectory: Assets/KinematicModel/Demonstrations
---- !u!65 &1575108114 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 1293971620}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1610491713
 GameObject:
   m_ObjectHideFlags: 0
@@ -7510,7 +7465,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -7586,7 +7541,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 1654205779}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -7666,11 +7621,6 @@ MonoBehaviour:
 --- !u!1 &1654205778 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4491308823532615272, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 1654205775}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &1654205779 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
   m_PrefabInstance: {fileID: 1654205775}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1654205780
@@ -8062,7 +8012,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -8138,7 +8088,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 1737228761}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -8218,11 +8168,6 @@ MonoBehaviour:
 --- !u!1 &1737228760 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4491308823532615272, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 1737228757}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &1737228761 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
   m_PrefabInstance: {fileID: 1737228757}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1737228762
@@ -8550,7 +8495,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -8626,7 +8571,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 1784089818}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -8706,11 +8651,6 @@ MonoBehaviour:
 --- !u!1 &1784089817 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4491308823532615272, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 1784089814}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &1784089818 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
   m_PrefabInstance: {fileID: 1784089814}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1784089819
@@ -8991,7 +8931,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -9067,7 +9007,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 730388002}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -9844,11 +9784,6 @@ MonoBehaviour:
   NumStepsToRecord: 0
   DemonstrationName: ReverseManeuver
   DemonstrationDirectory: Assets/KinematicModel/Demonstrations
---- !u!65 &2049008043 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 1548671543}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2064611961
 GameObject:
   m_ObjectHideFlags: 0
@@ -10080,11 +10015,6 @@ MonoBehaviour:
   NumStepsToRecord: 0
   DemonstrationName: ReverseManeuver
   DemonstrationDirectory: Assets/KinematicModel/Demonstrations
---- !u!65 &2090693144 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 157636376}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2116510816 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4491308823532615272, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
@@ -10128,11 +10058,6 @@ MonoBehaviour:
   NumStepsToRecord: 0
   DemonstrationName: ReverseManeuver
   DemonstrationDirectory: Assets/KinematicModel/Demonstrations
---- !u!65 &2116510821 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 1291029739}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2118229166
 GameObject:
   m_ObjectHideFlags: 0
@@ -10499,7 +10424,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -10575,7 +10500,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 46167576}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -12144,7 +12069,7 @@ PrefabInstance:
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 60e44838a04b1154aa095cb8fa78ac41, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 25d3472123f0bbf4289aa6882063963b, type: 3}
     - target: {fileID: 983853901889143215, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -12220,7 +12145,7 @@ PrefabInstance:
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: selfCollider
       value: 
-      objectReference: {fileID: 8727613147827669351}
+      objectReference: {fileID: 0}
     - target: {fileID: 5538805019894908405, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
       propertyPath: targetCollider
       value: 
@@ -12281,11 +12206,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8727613147827669352}
   m_SourcePrefab: {fileID: 100100000, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
---- !u!65 &8727613147827669351 stripped
-BoxCollider:
-  m_CorrespondingSourceObject: {fileID: 3219489092190340872, guid: 3fdc47be1dd3fc143bd765f0632b7c39, type: 3}
-  m_PrefabInstance: {fileID: 8727613147827669350}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8727613147827669352
 MonoBehaviour:
   m_ObjectHideFlags: 0

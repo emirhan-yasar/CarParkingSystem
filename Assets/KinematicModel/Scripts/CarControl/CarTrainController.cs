@@ -211,11 +211,13 @@ namespace KinematicModel.CarControl
             {
                 obstacle.SetActive(imitationScenario.obstaclesActive);
             }
-            
-            
-            if(_imitationCoroutine != null)
-                StopCoroutine(_imitationCoroutine);
-            _imitationCoroutine = StartCoroutine(ImitationCoroutine());
+
+            if (preDefinedMovements)
+            {
+                if(_imitationCoroutine != null)
+                    StopCoroutine(_imitationCoroutine);
+                _imitationCoroutine = StartCoroutine(ImitationCoroutine());
+            }
             
             _imitationIndex++;
         }
